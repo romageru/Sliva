@@ -104,6 +104,22 @@ function closeCurrency(){document.getElementById('currencyOverlay').classList.re
 function updateCurrencyTotal(){let n=Math.max(1,Math.min(100000,Math.floor(Number(document.getElementById('plumAmount').value)||1)));document.getElementById('currencyTotal').textContent=n+' ₽'}
 function addCurrencyToCart(){let n=Math.max(1,Math.min(100000,Math.floor(Number(document.getElementById('plumAmount').value)||1)));const item=cart.find(x=>x.name==='Сливы');if(item){item.qty+=n;item.price=1}else cart.push({name:'Сливы',price:1,qty:n});updateCartBadge();closeCurrency();openCart()}
 function checkout(){if(!cart.length){alert('Сначала добавь товар в корзину.');return}const nick=document.getElementById('nickname').value.trim();if(!nick){alert('Укажи игровой ник.');return}alert('Это демонстрация: заказ для ника '+nick+' не отправлен. Для приёма платежей подключи backend и платёжный сервис.')}
+
+async function refreshAccount(){
+ const button=document.getElementById('accountButton');
+ try{
+  const response=await fetch('/api/me');const data=await response.json();
+  if(!data.user){button.textContent='Войти';document.getElementById('accountContent').innerHTML='<b>Аккаунт SlivaWorld</b><p class="account-note">Войди через Google, чтобы открыть профиль.</p><button class="primary" onclick="location.href=\'/auth/google\'">Продолжить с Google</button>';return}
+  button.textContent='Профиль';if(data.isAdmin)document.getElementById('adminButton').style.display='block';
+  const avatar=data.user.avatar_url?'<img src="'+escapeHtml(data.user.avatar_url)+'" alt="">':'<span>👤</span>';
+  document.getElementById('accountContent').innerHTML='<div class="account-user">'+avatar+'<div><b>'+escapeHtml(data.user.display_name)+'</b><small>'+escapeHtml(data.user.email)+'</small></div></div><div class="account-note">Аккаунт Google подтверждён. Один профиль привязан к одному Google ID.</div>'+(data.isAdmin?'<a href="/admin">Открыть админ-панель →</a>':'')+'<button onclick="logoutAccount()">Выйти</button>';
+ }catch(e){button.textContent='Войти';document.getElementById('accountContent').innerHTML='<b>Профиль временно недоступен</b><p class="account-note">Сервер авторизации ещё настраивается.</p>'}
+}
+function escapeHtml(value){return String(value||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toggleAccount(){document.getElementById('accountPanel').classList.toggle('show')}
+async function logoutAccount(){await fetch('/auth/logout',{method:'POST'});location.reload()}
+if(new URLSearchParams(location.search).get('login')==='failed')alert('Не удалось войти через Google. Попробуй ещё раз.');
+refreshAccount();
 </script>
 </body>
 </html>
