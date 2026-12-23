@@ -67,7 +67,7 @@ if (process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET && process.
     try {
       if (!pool) return done(new Error("Database is not configured"));
       const email = String(profile.emails?.[0]?.value || "").toLowerCase();
-      if (!email || profile.emails?.[0]?.verified !== true) return done(null, false, { message: "Google не подтвердил адрес почты." });
+      if (!email || profile._json?.email_verified !== true) return done(null, false, { message: "Google не подтвердил адрес почты." });
       const result = await pool.query(
         `INSERT INTO users (google_id, email, display_name, avatar_url)
          VALUES ($1, $2, $3, $4)
@@ -195,7 +195,7 @@ app.delete("/api/admin/admins/:userId", requireLogin, requireOwner, async (req, 
 });
 
 app.use((req, res, next) => {
-  if (["/server.js", "/schema.sql", "/.env.example", "/admin.html", "/package.json"].includes(req.path)) {
+  if (["/server.js", "/schema.sql", "/.env.example", "/admin.html", "/package.json", "/SETUP.md"].includes(req.path)) {
     return res.sendStatus(404);
   }
   next();
