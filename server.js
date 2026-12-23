@@ -1,6 +1,6 @@
 require("dotenv").config();
 const express = require("express");
-const path = require("path");
+const path = require("path");\nconst fs = require("fs");
 const helmet = require("helmet");
 const session = require("express-session");
 const PgSession = require("connect-pg-simple")(session);
@@ -194,10 +194,29 @@ app.delete("/api/admin/admins/:userId", requireLogin, requireOwner, async (req, 
   } catch (error) { next(error); }
 });
 
+app.use((req, res, next) => {
+  if (["/server.js", "/schema.sql", "/.env.example", "/admin.html", "/package.json"].includes(req.path)) {
+    return res.sendStatus(404);
+  }
+  next();
+});
 app.use(express.static(path.join(__dirname), { index: "index.html", dotfiles: "ignore" }));
 app.get("/admin", requireLogin, requireAdmin, (_req, res) => res.sendFile(path.join(__dirname, "admin.html")));
 app.use((error, _req, res, _next) => {
   console.error("request failed:", error.message);
   res.status(500).json({ error: "Внутренняя ошибка сервера." });
 });
-app.listen(port, () => console.log("SlivaWorld store listening on", port));
+async function start() {
+  if (pool) {
+    const schema = fs.readFileSync(path.join(__dirname, "schema.sql"), "utf8");
+    await pool.query(schema);
+    console.log("Database schema is ready");
+  } else {
+    console.warn("DATABASE_URL is missing; Google login and admin data are unavailable");
+  }
+  app.listen(port, () => console.log("SlivaWorld store listening on", port));
+}
+start().catch(error => {
+  console.error("Startup failed:", error.message);
+  process.exit(1);
+});
