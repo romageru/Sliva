@@ -1,6 +1,7 @@
 require("dotenv").config();
 const express = require("express");
-const path = require("path");\nconst fs = require("fs");
+const path = require("path");
+const fs = require("fs");
 const helmet = require("helmet");
 const session = require("express-session");
 const PgSession = require("connect-pg-simple")(session);
