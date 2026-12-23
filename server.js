@@ -21,6 +21,21 @@ app.disable("x-powered-by");
 app.use(helmet({ contentSecurityPolicy: false }));
 app.use(express.json({ limit: "32kb" }));
 app.use(express.urlencoded({ extended: false, limit: "16kb" }));
+function sameOriginForWrites(req, res, next) {
+  if (!["POST", "PUT", "PATCH", "DELETE"].includes(req.method)) return next();
+  const origin = req.get("origin");
+  if (!origin) return res.status(403).json({ error: "Запрос без Origin запрещён." });
+  try {
+    const parsed = new URL(origin);
+    if (parsed.host !== req.get("host") || (process.env.NODE_ENV === "production" && parsed.protocol !== "https:")) {
+      return res.status(403).json({ error: "Недопустимый источник запроса." });
+    }
+    next();
+  } catch {
+    return res.status(403).json({ error: "Некорректный Origin." });
+  }
+}
+app.use(sameOriginForWrites);
 
 const requiredEnv = ["DATABASE_URL", "SESSION_SECRET", "GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", "GOOGLE_CALLBACK_URL", "ADMIN_OWNER_EMAIL"];
 const missingEnv = () => requiredEnv.filter(key => !process.env[key]);
