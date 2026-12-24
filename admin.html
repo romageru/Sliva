@@ -157,7 +157,6 @@ async function load(){
   const total=s.orders.reduce((n,x)=>n+Number(x.count||0),0);
   document.getElementById('statuses').innerHTML=s.orders.length?s.orders.map(x=>{const count=Number(x.count||0),pct=total?count/total*100:0;return '<div><div class="status-row"><span>'+safe(x.status)+'</span><strong>'+count+'</strong></div><div class="status-track"><div class="status-fill" style="width:'+pct+'%"></div></div></div>'}).join(''):'<div class="empty">Заказов пока нет</div>';
   dailyRows=s.daily||[];renderChart();
-  dailyRows=s.daily||[];renderChart();
   await Promise.all([refreshLogs(),refreshSystemStatus()]);
   if(me.isOwner){document.getElementById('manage').hidden=false;document.getElementById('manageNav').hidden=false;await loadAdmins()}
  }catch(e){document.getElementById('who').textContent=e.message}
