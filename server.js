@@ -2,6 +2,7 @@ require("dotenv").config();
 const express = require("express");
 const path = require("path");
 const fs = require("fs");
+const crypto = require("crypto");
 const helmet = require("helmet");
 const session = require("express-session");
 const PgSession = require("connect-pg-simple")(session);
@@ -23,6 +24,7 @@ app.use(helmet({ contentSecurityPolicy: false }));
 app.use(express.json({ limit: "32kb" }));
 app.use(express.urlencoded({ extended: false, limit: "16kb" }));
 function sameOriginForWrites(req, res, next) {
+  if (req.path.startsWith("/api/bridge/")) return next();
   if (!["POST", "PUT", "PATCH", "DELETE"].includes(req.method)) return next();
   const origin = req.get("origin");
   if (!origin) return res.status(403).json({ error: "Запрос без Origin запрещён." });
@@ -128,6 +130,90 @@ async function requireOwner(req, res, next) {
   }
   next();
 }
+
+
+function requireBridge(req, res, next) {
+  const expected = String(process.env.BRIDGE_TOKEN || "");
+  const supplied = String(req.get("authorization") || "").replace(/^Bearer\\s+/i, "");
+  if (expected.length < 32 || supplied.length !== expected.length ||
+      !crypto.timingSafeEqual(Buffer.from(supplied), Buffer.from(expected))) {
+    return res.status(401).json({ error: "Bridge authentication failed." });
+  }
+  next();
+}
+app.get("/api/bridge/poll", requireBridge, async (_req, res, next) => {
+  if (!pool) return res.status(503).json({ error: "Database unavailable." });
+  const client = await pool.connect();
+  try {
+    await client.query("BEGIN");
+    const picked = await client.query(
+      "SELECT id, task_type AS type, payload FROM bridge_tasks WHERE status='queued' ORDER BY created_at FOR UPDATE SKIP LOCKED LIMIT 1"
+    );
+    if (!picked.rowCount) {
+      await client.query("COMMIT");
+      return res.json({ task: null });
+    }
+    const task = picked.rows[0];
+    await client.query("UPDATE bridge_tasks SET status='processing', started_at=NOW() WHERE id=$1", [task.id]);
+    await client.query("COMMIT");
+    res.json({ task: { id: String(task.id), type: task.type, payload: task.payload } });
+  } catch (error) {
+    await client.query("ROLLBACK").catch(() => {});
+    next(error);
+  } finally { client.release(); }
+});
+app.post("/api/bridge/heartbeat", requireBridge, async (req, res, next) => {
+  try {
+    const body = req.body || {};
+    await pool.query(
+      `INSERT INTO bridge_status (id, server_name, minecraft_version, online_players, max_players, last_seen)
+       VALUES (1,$1,$2,$3,$4,NOW())
+       ON CONFLICT (id) DO UPDATE SET server_name=EXCLUDED.server_name, minecraft_version=EXCLUDED.minecraft_version,
+       online_players=EXCLUDED.online_players, max_players=EXCLUDED.max_players, last_seen=NOW()`,
+      [String(body.serverName || "Paper").slice(0,80), String(body.minecraftVersion || "").slice(0,30),
+       Math.max(0, Math.min(10000, Number(body.onlinePlayers) || 0)), Math.max(1, Math.min(10000, Number(body.maxPlayers) || 1))]
+    );
+    res.json({ ok: true });
+  } catch (error) { next(error); }
+});
+app.post("/api/bridge/tasks/:id/result", requireBridge, async (req, res, next) => {
+  try {
+    const success = req.body?.success === true;
+    const message = String(req.body?.message || "").slice(0,500);
+    const result = await pool.query(
+      "UPDATE bridge_tasks SET status=$1, result_message=$2, finished_at=NOW() WHERE id=$3 AND status='processing' RETURNING id",
+      [success ? "completed" : "failed", message, req.params.id]
+    );
+    if (!result.rowCount) return res.status(404).json({ error: "Task not found or already finished." });
+    res.json({ ok: true });
+  } catch (error) { next(error); }
+});
+app.get("/api/admin/server/status", requireLogin, requireAdmin, async (_req, res, next) => {
+  try {
+    const result = await pool.query("SELECT server_name, minecraft_version, online_players, max_players, last_seen FROM bridge_status WHERE id=1");
+    const row = result.rows[0] || null;
+    const online = Boolean(row && Date.now() - new Date(row.last_seen).getTime() < 20000);
+    res.json({ connected: online, server: row });
+  } catch (error) { next(error); }
+});
+app.get("/api/admin/server/logs", requireLogin, requireAdmin, async (_req, res, next) => {
+  try {
+    const result = await pool.query("SELECT id, task_type, payload, status, result_message, created_at, finished_at FROM bridge_tasks ORDER BY created_at DESC LIMIT 60");
+    res.json({ tasks: result.rows });
+  } catch (error) { next(error); }
+});
+app.post("/api/admin/server/commands", requireLogin, requireAdmin, async (req, res, next) => {
+  try {
+    const command = String(req.body?.command || "").trim().replace(/^\\//, "");
+    if (!command || command.length > 240 || /[\\r\\n\\0]/.test(command)) return res.status(400).json({ error: "Некорректная команда." });
+    const result = await pool.query(
+      "INSERT INTO bridge_tasks (task_type, payload, created_by) VALUES ('console_command',$1,$2) RETURNING id, created_at",
+      [JSON.stringify({ command }), req.user.id]
+    );
+    await writeAudit(req.user.id, "server.command.queued", { taskId: result.rows[0].id, command });
+    res.json({ ok: true, task: result.rows[0] });
+  } catch (error) { next(error); }
+});
 
 const authLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 20, standardHeaders: "draft-7", legacyHeaders: false });
 app.get("/api/status", (_req, res) => res.json({
