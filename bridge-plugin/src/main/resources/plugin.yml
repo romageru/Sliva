@@ -1,0 +1,14 @@
+name: SlivaWorldBridge
+version: 1.0.0
+main: com.slivaworld.bridge.SlivaWorldBridge
+api-version: '1.21'
+author: SlivaWorld
+description: Secure bridge between SlivaWorld admin panel and Paper server
+commands:
+  swbridge:
+    description: Shows SlivaWorldBridge connection status
+    usage: /swbridge
+    permission: slivaworldbridge.status
+permissions:
+  slivaworldbridge.status:
+    default: op
