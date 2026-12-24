@@ -26,6 +26,8 @@ footer{border-top:1px solid #242824;color:#858a82;padding:22px 0 32px;font-size:
 
 .account-actions{display:flex;align-items:center;gap:8px}.accountbtn{border:1px solid #594022;background:#151714;color:#f5f5f2;border-radius:22px;padding:11px 14px;font-size:11px;font-weight:900;cursor:pointer}.accountbtn:hover{border-color:var(--orange);color:var(--orange)}.account-panel{display:none;position:fixed;right:18px;top:82px;z-index:25;width:min(340px,calc(100% - 28px));padding:18px;background:#151815;border:1px solid #704016;border-radius:14px;box-shadow:0 18px 60px #000c}.account-panel.show{display:block}.account-user{display:flex;gap:11px;align-items:center;margin-bottom:14px}.account-user img{width:42px;height:42px;border-radius:50%;object-fit:cover;background:#292d29}.account-user b{display:block;font-size:12px}.account-user small{color:#a7aaa5;font-size:10px}.account-panel button,.account-panel a{display:block;width:100%;text-align:center;margin-top:9px;padding:11px;border-radius:8px;border:1px solid #4b2a14;background:#1b1e1a;color:#fff;font-size:11px;font-weight:900;cursor:pointer}.account-panel .primary{background:linear-gradient(100deg,#ff6800,#ff9418);color:#160d06;border:0}.account-note{font-size:10px;line-height:1.5;color:#a7aaa5;margin-top:10px}
 @media(max-width:760px){.account-actions{gap:5px}.accountbtn{padding:10px 9px;font-size:10px}.account-panel{top:72px;right:14px}}
+
+.payment-options{display:grid;grid-template-columns:1fr;gap:10px;margin:18px 0 12px}.payment-option{display:flex;align-items:center;gap:14px;width:100%;padding:15px;border:1px solid #343a33;border-radius:12px;background:linear-gradient(110deg,#20241f,#121512);color:#fff;text-align:left;cursor:pointer;transition:.18s}.payment-option:hover{border-color:var(--orange);transform:translateY(-1px);background:linear-gradient(110deg,#29251e,#151713)}.payment-logo{width:48px;height:42px;display:grid;place-items:center;flex:0 0 48px;border-radius:10px;background:#0b0d0b;border:1px solid #353a33;font-size:13px;font-weight:1000;letter-spacing:-.6px}.payment-logo.apple{font-size:22px}.payment-logo.funpay{color:#ffb04a;font-size:12px}.payment-copy{flex:1}.payment-copy b{display:block;font-size:13px}.payment-copy small{display:block;color:#9fa49a;font-size:10px;margin-top:4px}.payment-arrow{color:var(--orange);font-size:20px}.payment-status{display:none;padding:12px;border:1px solid #704016;border-radius:9px;background:#ff760d12;color:#e8c19e;font-size:11px;line-height:1.6}.payment-status.show{display:block}.payment-total{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-top:1px solid #30352f;border-bottom:1px solid #30352f;color:#bfc3ba;font-size:12px}.payment-total strong{font-size:20px;color:var(--orange)}
 </style>
 </head>
 <body>
@@ -91,8 +93,23 @@ footer{border-top:1px solid #242824;color:#858a82;padding:22px 0 32px;font-size:
 <p class="notice">Оплата пока демонстрационная. Реальная оплата подключается отдельно.</p>
 </div></div>
 
+
+<div class="overlay" id="paymentOverlay" onclick="if(event.target===this)closePayment()"><div class="modal">
+<div class="modal-head"><h3>Выбери способ оплаты</h3><button class="close" onclick="closePayment()">✕</button></div>
+<p style="color:#aeb3a9;font-size:11px;line-height:1.6;margin:10px 0 14px">Заказ подготовлен. Выбери удобный способ — доступность зависит от страны, устройства и платёжного провайдера.</p>
+<div class="payment-total"><span id="paymentOrderLabel">Твой заказ</span><strong id="paymentOrderTotal">0 ₽</strong></div>
+<div class="payment-options">
+<button class="payment-option" onclick="selectPayment('Google Pay')"><span class="payment-logo">G Pay</span><span class="payment-copy"><b>Google Pay</b><small>Быстрая оплата на поддерживаемых устройствах</small></span><span class="payment-arrow">›</span></button>
+<button class="payment-option" onclick="selectPayment('Apple Pay')"><span class="payment-logo apple">●</span><span class="payment-copy"><b>Apple Pay</b><small>Оплата на совместимых устройствах Apple</small></span><span class="payment-arrow">›</span></button>
+<button class="payment-option" onclick="selectPayment('FunPay')"><span class="payment-logo funpay">FUNPAY</span><span class="payment-copy"><b>FunPay</b><small>Покупка через FunPay — после настройки ссылки</small></span><span class="payment-arrow">›</span></button>
+</div>
+<div class="payment-status" id="paymentStatus"></div>
+<p class="notice">Платёжные подключения ещё не настроены. Выбор способа пока не списывает деньги и не создаёт оплаченный заказ. Не вводи данные карты на этом сайте.</p>
+</div></div>
+
 <script>
 const cart=[];
+let pendingPaymentOrder=null;
 function updateCartBadge(){document.getElementById('cartCount').textContent='('+cart.reduce((s,x)=>s+x.qty,0)+')'}
 function addItem(name,price){const item=cart.find(x=>x.name===name);if(item)item.qty++;else cart.push({name,price,qty:1});updateCartBadge();const btn=event.currentTarget;const old=btn.textContent;btn.textContent='Добавлено ✓';setTimeout(()=>btn.textContent=old,900)}
 function openCart(){renderCart();document.getElementById('overlay').classList.add('show')}
@@ -103,7 +120,9 @@ function openCurrency(){document.getElementById('currencyOverlay').classList.add
 function closeCurrency(){document.getElementById('currencyOverlay').classList.remove('show')}
 function updateCurrencyTotal(){let n=Math.max(1,Math.min(100000,Math.floor(Number(document.getElementById('plumAmount').value)||1)));document.getElementById('currencyTotal').textContent=n+' ₽'}
 function addCurrencyToCart(){let n=Math.max(1,Math.min(100000,Math.floor(Number(document.getElementById('plumAmount').value)||1)));const item=cart.find(x=>x.name==='Сливы');if(item){item.qty+=n;item.price=1}else cart.push({name:'Сливы',price:1,qty:n});updateCartBadge();closeCurrency();openCart()}
-function checkout(){if(!cart.length){alert('Сначала добавь товар в корзину.');return}const nick=document.getElementById('nickname').value.trim();if(!nick){alert('Укажи игровой ник.');return}alert('Это демонстрация: заказ для ника '+nick+' не отправлен. Для приёма платежей подключи backend и платёжный сервис.')}
+function checkout(){if(!cart.length){alert('Сначала добавь товар в корзину.');return}const nick=document.getElementById('nickname').value.trim();if(!nick){alert('Укажи игровой ник.');return}if(!/^[A-Za-z0-9_]{3,16}$/.test(nick)){alert('Проверь игровой ник: используй 3–16 латинских букв, цифр или _.');return}pendingPaymentOrder={nick,items:cart.map(x=>({...x})),total:cart.reduce((s,x)=>s+x.price*x.qty,0)};document.getElementById('paymentOrderLabel').textContent='Заказ для '+nick;document.getElementById('paymentOrderTotal').textContent=pendingPaymentOrder.total+' ₽';document.getElementById('paymentStatus').classList.remove('show');document.getElementById('paymentStatus').textContent='';closeCart();document.getElementById('paymentOverlay').classList.add('show')}
+function closePayment(){document.getElementById('paymentOverlay').classList.remove('show')}
+function selectPayment(method){const status=document.getElementById('paymentStatus');status.textContent=method+' выбран. Сейчас подключение оплаты ещё не настроено — деньги не списываются, заказ не отправлен и донат не выдаётся. Следующим этапом подключим настоящий платёжный сервис и проверку оплаты на сервере.';status.classList.add('show')}
 
 async function refreshAccount(){
  const button=document.getElementById('accountButton');
