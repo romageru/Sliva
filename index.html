@@ -39,6 +39,16 @@ footer{border-top:1px solid #242824;color:#858a82;padding:22px 0 32px;font-size:
 .payment-arrow{position:absolute;right:9px;top:9px;font-size:17px}
 @media(max-width:420px){.payment-options{grid-template-columns:repeat(3,minmax(125px,1fr));overflow-x:auto;scroll-snap-type:x proximity}.payment-option{scroll-snap-align:start;min-height:138px}}
 
+
+/* Center the payment row and its contents */
+.payment-options{max-width:520px;margin:18px auto 12px;justify-content:center;overflow:visible}
+.payment-option{align-items:center;text-align:center;min-height:148px;padding:14px 9px;gap:10px}
+.payment-logo{margin:0 auto;width:50px;height:44px;flex-basis:44px}
+.payment-copy{width:100%;text-align:center}
+.payment-copy b,.payment-copy small{text-align:center}
+.payment-arrow{display:none}
+@media(max-width:420px){.payment-options{max-width:100%;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;gap:6px}.payment-option{min-width:0;min-height:142px;padding:12px 5px}.payment-copy b{font-size:10px}.payment-copy small{font-size:8px}.payment-logo{width:42px;height:40px;flex-basis:40px}}
+
 </style>
 </head>
 <body>
