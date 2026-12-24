@@ -91,6 +91,137 @@ footer{border-top-color:#ffffff16;background:#080908}
 @media(max-width:760px){.shell{width:calc(100% - 28px)}.hero{height:320px}.hero:before{background-image:linear-gradient(90deg,#070807ed 0%,#070807b8 62%,#0708075c 100%),url("assets/hero-scene.webp");background-position:60% center}.shop{padding-top:23px}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.product-art{aspect-ratio:1.45}.product-body{padding:11px}.perk{font-size:10px}.product-price{font-size:19px}.info-card{padding:15px}.currency{margin:22px 0 32px}}
 @media(max-width:420px){.products{grid-template-columns:1fr}.product-art{aspect-ratio:2.05}.hero{height:295px}h1{font-size:32px}.section-title h2{font-size:19px}}
 
+
+/* SlivaWorld redesign v2 — stronger hierarchy and larger storefront */
+:root{
+ --bg:#080a09;--panel:#121612;--panel2:#191e19;--line:#303830;
+ --orange:#ff7815;--orange2:#ffad45;--ink:#f7f8f4;--muted:#a8afa5;
+}
+html{scroll-padding-top:90px}
+body{
+ background:
+ radial-gradient(ellipse at 78% 12%,#71300f22 0,transparent 32%),
+ radial-gradient(ellipse at 12% 42%,#ff78150b 0,transparent 30%),
+ #080a09;
+}
+.shell{width:min(1320px,calc(100% - 64px))}
+header{height:82px;background:rgba(7,9,8,.94);border-bottom:1px solid #ff8a202b}
+.nav{gap:28px}
+.brand{font-size:23px;gap:14px}
+.brandmark{width:46px;height:46px;border-radius:14px;background:linear-gradient(145deg,#ff9b3528,#ff650008);border:1px solid #ff8a2066}
+.navlinks{gap:clamp(18px,2.6vw,38px)}
+.navlinks a{font-size:13px;transition:color .2s}
+.cartbtn,.accountbtn{padding:12px 18px;border-radius:12px;background:#151a15;border-color:#454d42}
+.hero{height:440px;border:1px solid #ff8a2033;border-left:0;border-right:0;background:#0b0d0b}
+.hero:before{
+ background-image:
+ linear-gradient(90deg,#070907 0%,#080a08ed 31%,#080a088a 61%,#080a0830 100%),
+ linear-gradient(0deg,#080a09 0%,transparent 28%),
+ url("assets/hero-scene.webp");
+ background-position:center 48%;
+}
+.hero-inner{align-items:center}
+.hero-copy{max-width:700px}
+.server-pill{padding:9px 15px;border-radius:9px;letter-spacing:.7px;background:#ff78151c;border-color:#ff8a2070}
+h1{font-size:clamp(42px,5vw,62px);line-height:1.02;letter-spacing:-.4px;margin:20px 0 16px}
+.hero p{font-size:15px;max-width:520px;line-height:1.8;color:#d4d8d0}
+.cta{padding:16px 25px;border-radius:12px;font-size:14px;margin-top:28px}
+.shop{padding-top:42px}
+.section-title{margin-bottom:24px;padding:0}
+.title-left{gap:16px}
+.rank-mark{width:46px;height:46px;flex-basis:46px;border-radius:14px;font-size:28px}
+.section-title h2,.how h2{font-size:28px}
+.section-title p{font-size:12px;margin-top:5px;color:#aeb5aa}
+.subtle-btn{padding:12px 17px;border-radius:10px}
+.products{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.product{
+ border:1px solid #343b32;border-radius:20px;
+ background:linear-gradient(150deg,#1a201a 0%,#111511 58%,#0c100d 100%);
+ box-shadow:0 16px 38px #0008;overflow:hidden;
+}
+.product:before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,#ff9b4566,transparent);z-index:1}
+.product:hover{transform:translateY(-7px);border-color:#ff8a20;box-shadow:0 22px 44px #000a,0 0 28px #ff78151b}
+.product-art{aspect-ratio:1.95;background:radial-gradient(ellipse at 50% 65%,#ff78151c,transparent 65%),#141914}
+.product-art img{transition:transform .45s cubic-bezier(.2,.8,.2,1),filter .3s}
+.product:hover .product-art img{transform:scale(1.055);filter:brightness(1.08) saturate(1.12)}
+.product-body{padding:18px 19px 19px}
+.perk{font-size:12px;line-height:1.55;margin:8px 0;color:#e4e8df;min-height:18px}
+.check{width:17px;height:17px;flex-basis:17px;font-size:10px;box-shadow:0 2px 8px #ff781544}
+.product-price{font-size:25px;margin:17px 0 13px;letter-spacing:-.5px}
+.product-price small{font-size:11px}
+.buy{padding:14px 10px;border-radius:11px;font-size:12px;letter-spacing:.2px}
+.currency{min-height:160px;margin:34px 0 48px;border-radius:20px;border-color:#75451f;background:linear-gradient(105deg,#21170f,#111611 57%,#1c130d);box-shadow:0 18px 42px #0008}
+.currency-left{padding:20px 26px;gap:20px}
+.coin-stack{width:118px;height:108px}
+.currency-left h2{font-size:29px}
+.currency-left p{font-size:12px;line-height:1.6}
+.rate{font-size:clamp(22px,2.4vw,34px)}
+.currency-buy{padding:15px 20px;border-radius:11px}
+.info{gap:16px;margin-bottom:54px}
+.info-card{padding:21px;border-radius:16px;gap:15px}
+.info-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:13px;background:#ff78151a;border:1px solid #ff8a2033;font-size:21px}
+.info-card b{font-size:13px}
+.info-card small{display:block;margin-top:5px;font-size:11px}
+.how{padding:42px 0 48px}
+.how h2{margin-bottom:23px}
+.how-grid{gap:17px}
+.how-item{padding:21px;border-radius:16px;gap:17px}
+.stepno{font-size:29px}
+.how-item b{font-size:13px}
+.how-item p{font-size:11px;line-height:1.7}
+footer{padding:26px 0 36px}
+.modal{border-radius:20px;box-shadow:0 28px 100px #000d}
+@media(max-width:1050px){
+ .shell{width:calc(100% - 44px)}
+ .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+ .product-art{aspect-ratio:1.85}
+ .hero{height:400px}
+}
+@media(max-width:760px){
+ .shell{width:calc(100% - 28px)}
+ header{height:68px}
+ .brand{font-size:18px;gap:9px}
+ .brandmark{width:37px;height:37px;font-size:27px}
+ .cartbtn{padding:10px 12px;border-radius:10px}
+ .accountbtn{padding:10px 11px;border-radius:10px}
+ .hero{height:350px}
+ .hero:before{background-image:linear-gradient(90deg,#070907f2 0%,#080a08c9 70%,#080a0870 100%),linear-gradient(0deg,#080a09 0%,transparent 35%),url("assets/hero-scene.webp");background-position:61% center}
+ h1{font-size:clamp(34px,8vw,46px);margin:16px 0 12px}
+ .hero p{font-size:13px;max-width:390px}
+ .cta{margin-top:21px;padding:14px 18px}
+ .shop{padding-top:29px}
+ .section-title{align-items:center;margin-bottom:18px}
+ .section-title h2,.how h2{font-size:22px}
+ .rank-mark{width:40px;height:40px;flex-basis:40px}
+ .products{gap:12px}
+ .product{border-radius:15px}
+ .product-art{aspect-ratio:1.45}
+ .product-body{padding:12px}
+ .perk{font-size:10px;margin:6px 0}
+ .product-price{font-size:20px;margin:12px 0 10px}
+ .buy{padding:12px 6px;font-size:10px}
+ .currency{margin:24px 0 34px;border-radius:16px}
+ .currency-left{padding:12px 14px}
+ .coin-stack{width:80px;height:75px}
+ .currency-left h2{font-size:23px}
+ .currency-left p{font-size:10px}
+ .rate{font-size:23px}
+ .info{gap:10px;margin-bottom:36px}
+ .info-card{padding:14px;border-radius:13px}
+ .how{padding:30px 0 35px}
+ .how-item{padding:16px;border-radius:13px}
+}
+@media(max-width:420px){
+ .products{grid-template-columns:1fr}
+ .product-art{aspect-ratio:2.2}
+ .product-body{padding:14px 15px}
+ .perk{font-size:11px}
+ .buy{font-size:11px}
+ .hero{height:320px}
+ .section-title{align-items:flex-start}
+ .subtle-btn{padding:10px 11px;font-size:9px}
+}
+
 </style>
 </head>
 <body>
