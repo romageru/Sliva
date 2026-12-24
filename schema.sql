@@ -32,3 +32,24 @@ CREATE TABLE IF NOT EXISTS audit_logs (
 );
 CREATE INDEX IF NOT EXISTS audit_logs_created_at_idx ON audit_logs(created_at DESC);
 CREATE INDEX IF NOT EXISTS orders_created_at_idx ON orders(created_at DESC);
+
+CREATE TABLE IF NOT EXISTS bridge_status (
+  id INTEGER PRIMARY KEY CHECK (id = 1),
+  server_name TEXT NOT NULL,
+  minecraft_version TEXT NOT NULL,
+  online_players INTEGER NOT NULL DEFAULT 0,
+  max_players INTEGER NOT NULL DEFAULT 1,
+  last_seen TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE TABLE IF NOT EXISTS bridge_tasks (
+  id BIGSERIAL PRIMARY KEY,
+  task_type TEXT NOT NULL,
+  payload JSONB NOT NULL DEFAULT '{}'::jsonb,
+  status TEXT NOT NULL DEFAULT 'queued' CHECK (status IN ('queued','processing','completed','failed')),
+  result_message TEXT,
+  created_by BIGINT REFERENCES users(id) ON DELETE SET NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  started_at TIMESTAMPTZ,
+  finished_at TIMESTAMPTZ
+);
+CREATE INDEX IF NOT EXISTS bridge_tasks_queue_idx ON bridge_tasks(status, created_at);
