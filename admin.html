@@ -172,15 +172,13 @@ input:focus{border-color:#a65b25;box-shadow:0 0 0 3px #ff8a2418}
   <div class="panel-head"><div><h2>Консоль Minecraft-сервера</h2><div class="panel-desc">Отдельная консоль игрового сервера SlivaWorld</div></div><span class="pill" style="color:#c7a5e8;border-color:#76549a55;background:#76549a16">SERVER TERMINAL</span></div>
   <div class="server-console">
    <div class="server-console-head">
-    <div class="server-console-brand"><div class="server-console-mark">⌘</div><div><div class="server-console-title">SLIVAWORLD / MINECRAFT.SERVER</div><div class="server-console-sub">Панель управления игровым сервером</div></div></div>
-    <span class="server-disconnected">НЕ ПОДКЛЮЧЕНА</span>
+    <div class="server-console-brand"><div class="server-console-mark">⌘</div><div><div class="server-console-title">SLIVAWORLD / MINECRAFT.SERVER</div><div class="server-console-sub">Paper 1.21.4 · защищённый bridge</div></div></div>
+    <span class="server-disconnected" id="bridgeBadge">ПРОВЕРКА...</span>
    </div>
-   <div class="server-console-meta"><span class="server-meta-chip">ИГРА · MINECRAFT</span><span class="server-meta-chip">ВЕРСИЯ · 1.21.4</span><span class="server-meta-chip">СОЕДИНЕНИЕ · ОЖИДАЕТ НАСТРОЙКИ</span></div>
-   <div class="server-terminal" id="serverTerminal" aria-live="polite">
-    <div class="server-terminal-empty"><strong>Консоль пока не подключена</strong><span>Интерфейс готов. Когда настроим безопасное соединение с сервером, здесь появятся реальные сообщения запуска, события и ответы сервера.</span></div>
-   </div>
-   <div class="server-command-row"><span class="server-prompt">&gt;</span><input type="text" placeholder="Команды станут доступны после подключения..." disabled aria-label="Команда сервера"><button class="btn" type="button" disabled>Отправить</button></div>
-   <div class="server-console-foot"><span>CONNECTION: OFFLINE</span><span>КОМАНДЫ ОТКЛЮЧЕНЫ ДО ПОДКЛЮЧЕНИЯ</span></div>
+   <div class="server-console-meta"><span class="server-meta-chip" id="bridgeVersion">ИГРА · MINECRAFT</span><span class="server-meta-chip" id="bridgePlayers">ИГРОКИ · —</span><span class="server-meta-chip" id="bridgeSeen">СОЕДИНЕНИЕ · ОЖИДАНИЕ</span></div>
+   <div class="server-terminal" id="serverTerminal" aria-live="polite"><div class="server-terminal-empty"><strong>Ожидание подключения плагина</strong><span>Установи SlivaWorldBridge и настрой токен. После первого heartbeat здесь появится статус сервера.</span></div></div>
+   <form class="server-command-row" id="serverCommandForm"><span class="server-prompt">&gt;</span><input id="serverCommandInput" type="text" maxlength="240" placeholder="Введите команду без /" aria-label="Команда сервера"><button class="btn" type="submit">Отправить</button></form>
+   <div class="server-console-foot"><span id="bridgeConnectionText">CONNECTION: WAITING</span><span>КОМАНДЫ ДОСТУПНЫ АДМИНИСТРАТОРАМ</span></div>
   </div>
  </section>
 
@@ -223,7 +221,36 @@ async function refreshLogs(){try{const l=await api('/api/admin/logs');auditLogs=
 async function loadAdmins(){const d=await api('/api/admin/admins');document.getElementById('admins').innerHTML=d.admins.map(a=>'<div class="admin-item"><span>'+safe(a.email)+'</span><button class="btn secondary" onclick="removeAdmin('+Number(a.user_id)+')">Убрать</button></div>').join('')||'<div class="empty">Дополнительных администраторов нет.</div>'}
 async function addAdmin(){try{await api('/api/admin/admins',{method:'POST',body:JSON.stringify({email:document.getElementById('adminEmail').value})});document.getElementById('adminEmail').value='';await loadAdmins()}catch(e){alert(e.message)}}
 async function removeAdmin(id){if(!confirm('Убрать администратора?'))return;try{await api('/api/admin/admins/'+id,{method:'DELETE'});await loadAdmins()}catch(e){alert(e.message)}}
-document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('.nav a').forEach(n=>n.classList.remove('active'));a.classList.add('active')}));
+
+function terminalLine(task){
+ const time=new Date(task.created_at).toLocaleTimeString('ru-RU');
+ const command=task.payload&&task.payload.command?task.payload.command:'';
+ const status=String(task.status||'queued').toUpperCase();
+ const message=task.result_message||'Ожидает выполнения';
+ return '<div class="server-terminal-line"><span style="color:#8991a3">'+safe(time)+'</span> <span style="color:#bba0df">['+safe(status)+']</span> <span style="color:#f0e8fa">'+safe(command)+'</span><div style="color:#9b91a8;padding:3px 0 7px 48px">'+safe(message)+'</div></div>';
+}
+async function refreshServerConsole(){
+ try{
+  const [status,logs]=await Promise.all([api('/api/admin/server/status'),api('/api/admin/server/logs')]);
+  const badge=document.getElementById('bridgeBadge');
+  if(status.connected){badge.textContent='ПОДКЛЮЧЕНА';badge.style.color='#8be0ad';badge.style.borderColor='#69d69a55';document.getElementById('bridgeConnectionText').textContent='CONNECTION: ONLINE'}
+  else{badge.textContent='НЕ ПОДКЛЮЧЕНА';badge.style.color='#ffbd7b';badge.style.borderColor='#a66a354d';document.getElementById('bridgeConnectionText').textContent='CONNECTION: OFFLINE'}
+  const srv=status.server;
+  document.getElementById('bridgeVersion').textContent='ВЕРСИЯ · '+(srv?.minecraft_version||'1.21.4');
+  document.getElementById('bridgePlayers').textContent='ИГРОКИ · '+(srv?(srv.online_players+'/'+srv.max_players):'—');
+  document.getElementById('bridgeSeen').textContent=srv?'ПОСЛЕДНИЙ СИГНАЛ · '+new Date(srv.last_seen).toLocaleTimeString('ru-RU'):'СОЕДИНЕНИЕ · ОЖИДАНИЕ';
+  const tasks=logs.tasks||[];
+  document.getElementById('serverTerminal').innerHTML=tasks.length?tasks.map(terminalLine).join(''):'<div class="server-terminal-empty"><strong>Пока нет команд</strong><span>Подключи плагин, чтобы начать управление сервером.</span></div>';
+ }catch(e){document.getElementById('bridgeBadge').textContent='ОШИБКА API'}
+}
+document.getElementById('serverCommandForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const input=document.getElementById('serverCommandInput'),command=input.value.trim();
+ if(!command)return;
+ try{await api('/api/admin/server/commands',{method:'POST',body:JSON.stringify({command})});input.value='';await refreshServerConsole()}
+ catch(error){alert(error.message)}
+});
+\ndocument.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('.nav a').forEach(n=>n.classList.remove('active'));a.classList.add('active')}));
 load();
 </script>
 </body>
