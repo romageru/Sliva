@@ -49,6 +49,48 @@ footer{border-top:1px solid #242824;color:#858a82;padding:22px 0 32px;font-size:
 .payment-arrow{display:none}
 @media(max-width:420px){.payment-options{max-width:100%;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;gap:6px}.payment-option{min-width:0;min-height:142px;padding:12px 5px}.payment-copy b{font-size:10px}.payment-copy small{font-size:8px}.payment-logo{width:42px;height:40px;flex-basis:40px}}
 
+
+/* Subtle visual polish: cleaner spacing, calmer surfaces and clearer product cards */
+:root{--bg:#090a09;--panel:#121512;--line:#30352f}
+body{background:radial-gradient(ellipse at 50% -8%,#3a200f 0,transparent 43%),linear-gradient(180deg,#090a09 0%,#0b0d0b 55%,#080909 100%)}
+.shell{width:min(1480px,calc(100% - 56px))}
+header{background:rgba(8,9,8,.88);border-bottom-color:#ffffff12;box-shadow:0 8px 30px #0005}
+.brandmark{border:1px solid #ff8b1d55;border-radius:12px;background:linear-gradient(145deg,#ff8b1d20,#ff650008);font-size:31px}
+.cartbtn,.accountbtn{transition:border-color .2s,background .2s,transform .2s}
+.cartbtn:hover,.accountbtn:hover{transform:translateY(-1px);border-color:#ff8a20}
+.hero{height:370px;border-bottom-color:#ff8a2044}
+.hero:before{background-image:linear-gradient(90deg,#070807 0%,#070807e8 27%,#07080791 58%,#07080725 100%),url("assets/hero-scene.webp");background-position:center 48%}
+.hero-copy{padding:8px 0}
+.server-pill{box-shadow:inset 0 1px 0 #ffffff12,0 8px 28px #0005}
+h1{font-size:clamp(36px,4vw,48px);line-height:1.06}
+.cta{border-radius:12px;box-shadow:0 8px 24px #ff760d35,inset 0 1px 0 #ffffff55}
+.shop{padding-top:30px}
+.section-title{margin-bottom:19px}
+.section-title h2,.how h2{letter-spacing:.2px}
+.rank-mark{box-shadow:inset 0 1px 0 #ffffff20,0 6px 18px #ff760d12}
+.products{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.product{border-color:#ffffff18;border-radius:17px;background:linear-gradient(155deg,#1a1d19 0%,#101210 65%,#0c0e0c 100%);box-shadow:0 12px 28px #0006}
+.product:hover{transform:translateY(-4px);border-color:#ff8a20aa;box-shadow:0 16px 34px #0008,0 0 0 1px #ff8a201c}
+.product-art{aspect-ratio:1.62;background:#151713}
+.product-art img{transition:transform .35s ease,filter .35s ease}
+.product:hover .product-art img{transform:scale(1.035);filter:saturate(1.08)}
+.product-body{padding:13px 14px 15px}
+.perk{font-size:11px;color:#e5e7e1;margin:7px 0}
+.product-price{font-size:21px;margin:13px 0 11px}
+.buy,.currency-buy,.submit{border-radius:10px;transition:transform .18s,filter .18s,box-shadow .18s}
+.buy:hover,.currency-buy:hover,.submit:hover{transform:translateY(-1px);filter:brightness(1.08);box-shadow:0 8px 20px #ff760d35}
+.currency{margin:28px 0 42px;border-color:#ff8a2044;background:linear-gradient(105deg,#1c150f,#10120f 58%,#17100c);box-shadow:0 14px 36px #0006}
+.info-card,.how-item{border-color:#ffffff16;background:linear-gradient(145deg,#151915,#101210);box-shadow:0 8px 22px #0003}
+.info-card{border-radius:14px;transition:transform .2s,border-color .2s}
+.info-card:hover{transform:translateY(-2px);border-color:#ff8a2055}
+.how{border-top-color:#ffffff16}
+.how-item{border-radius:14px}
+footer{border-top-color:#ffffff16;background:#080908}
+.modal{border-color:#ff8a2055;background:linear-gradient(145deg,#191d18,#101210);border-radius:18px}
+@media(max-width:1100px){.shell{width:min(100% - 40px,900px)}.products{grid-template-columns:repeat(3,minmax(0,1fr))}.product-art{aspect-ratio:1.6}}
+@media(max-width:760px){.shell{width:calc(100% - 28px)}.hero{height:320px}.hero:before{background-image:linear-gradient(90deg,#070807ed 0%,#070807b8 62%,#0708075c 100%),url("assets/hero-scene.webp");background-position:60% center}.shop{padding-top:23px}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.product-art{aspect-ratio:1.45}.product-body{padding:11px}.perk{font-size:10px}.product-price{font-size:19px}.info-card{padding:15px}.currency{margin:22px 0 32px}}
+@media(max-width:420px){.products{grid-template-columns:1fr}.product-art{aspect-ratio:2.05}.hero{height:295px}h1{font-size:32px}.section-title h2{font-size:19px}}
+
 </style>
 </head>
 <body>
