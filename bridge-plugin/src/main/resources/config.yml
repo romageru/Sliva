@@ -1,0 +1,6 @@
+# Set the same long random token in Render as BRIDGE_TOKEN.
+# Never share this token publicly or commit a real token to GitHub.
+api:
+  base-url: "https://slivaworld-store-v2.onrender.com"
+  token: "CHANGE_ME_TO_THE_SAME_RANDOM_SECRET_AS_RENDER_BRIDGE_TOKEN"
+  poll-interval-seconds: 3
