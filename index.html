@@ -28,6 +28,17 @@ footer{border-top:1px solid #242824;color:#858a82;padding:22px 0 32px;font-size:
 @media(max-width:760px){.account-actions{gap:5px}.accountbtn{padding:10px 9px;font-size:10px}.account-panel{top:72px;right:14px}}
 
 .payment-options{display:grid;grid-template-columns:1fr;gap:10px;margin:18px 0 12px}.payment-option{display:flex;align-items:center;gap:14px;width:100%;padding:15px;border:1px solid #343a33;border-radius:12px;background:linear-gradient(110deg,#20241f,#121512);color:#fff;text-align:left;cursor:pointer;transition:.18s}.payment-option:hover{border-color:var(--orange);transform:translateY(-1px);background:linear-gradient(110deg,#29251e,#151713)}.payment-logo{width:48px;height:42px;display:grid;place-items:center;flex:0 0 48px;border-radius:10px;background:#0b0d0b;border:1px solid #353a33;font-size:13px;font-weight:1000;letter-spacing:-.6px}.payment-logo.apple{font-size:22px}.payment-logo.funpay{color:#ffb04a;font-size:12px}.payment-logo{overflow:hidden;box-shadow:inset 0 1px 0 #ffffff0b,0 5px 14px #0008}.payment-logo.google{background:linear-gradient(145deg,#f5f7fa,#dfe4e9);border-color:#fff}.payment-logo.google svg{width:31px;height:31px}.payment-logo.apple{background:linear-gradient(145deg,#353a42,#171a20);border-color:#565d68;color:#fff}.payment-logo.apple svg{width:30px;height:30px}.payment-logo.funpay{background:linear-gradient(145deg,#342315,#17110c);border-color:#8a5526;color:#ffb04a}.payment-logo.funpay svg{width:31px;height:31px}.payment-option:hover .payment-logo{transform:scale(1.06);transition:transform .18s}.payment-copy{flex:1}.payment-copy b{display:block;font-size:13px}.payment-copy small{display:block;color:#9fa49a;font-size:10px;margin-top:4px}.payment-arrow{color:var(--orange);font-size:20px}.payment-status{display:none;padding:12px;border:1px solid #704016;border-radius:9px;background:#ff760d12;color:#e8c19e;font-size:11px;line-height:1.6}.payment-status.show{display:block}.payment-total{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-top:1px solid #30352f;border-bottom:1px solid #30352f;color:#bfc3ba;font-size:12px}.payment-total strong{font-size:20px;color:var(--orange)}
+
+/* Payment methods in one horizontal row */
+.payment-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;overflow-x:auto;padding:2px 1px 8px}
+.payment-option{position:relative;min-width:0;min-height:142px;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:9px;padding:12px 10px}
+.payment-logo{width:42px;height:38px;flex-basis:38px}
+.payment-copy{width:100%;min-width:0}
+.payment-copy b{font-size:12px;white-space:nowrap}
+.payment-copy small{font-size:9px;line-height:1.4}
+.payment-arrow{position:absolute;right:9px;top:9px;font-size:17px}
+@media(max-width:420px){.payment-options{grid-template-columns:repeat(3,minmax(125px,1fr));overflow-x:auto;scroll-snap-type:x proximity}.payment-option{scroll-snap-align:start;min-height:138px}}
+
 </style>
 </head>
 <body>
