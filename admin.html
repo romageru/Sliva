@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0d0c">
+<title>SlivaWorld — Панель управления</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0d0c;--surface:#121614;--surface2:#171d19;--line:#28322c;--text:#f3f6f3;--muted:#929d95;--accent:#ff8a24;--accent2:#ffb15c;--green:#69d69a;--red:#ff7777}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 80% -15%,#38200f 0,transparent 34%),var(--bg);color:var(--text);font:14px Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+button,input{font:inherit}
+a{color:inherit;text-decoration:none}
+.app{min-height:100vh}
+.sidebar{position:fixed;inset:0 auto 0 0;width:248px;padding:26px 18px;background:rgba(15,19,16,.94);border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:5;backdrop-filter:blur(16px)}
+.brand{display:flex;align-items:center;gap:12px;padding:4px 8px 30px}
+.brand-mark{width:40px;height:40px;border-radius:13px;background:linear-gradient(145deg,#ffb04d,#e85b13);display:grid;place-items:center;color:#201006;font-weight:950;font-size:20px;box-shadow:0 8px 28px #ff851833}
+.brand-name{font-size:14px;font-weight:850;letter-spacing:.09em}.brand-sub{font-size:10px;color:var(--muted);letter-spacing:.16em;margin-top:3px}
+.nav-label{padding:10px 11px;color:#667269;font-size:10px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
+.nav{display:grid;gap:6px}
+.nav a{display:flex;align-items:center;gap:12px;padding:12px;border-radius:11px;color:#aab4ad;transition:.2s}
+.nav a:hover,.nav a.active{background:#292017;color:#ffb15c}
+.nav-icon{width:20px;text-align:center;font-size:16px}
+.sidebar-bottom{margin-top:auto;padding:15px 12px;border:1px solid var(--line);border-radius:13px;background:#121713}
+.status-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px #69d69a;margin-right:7px}
+.sidebar-bottom small{color:var(--muted)}
+.main{margin-left:248px;padding:30px clamp(18px,3vw,46px) 48px;max-width:1600px}
+.header{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:28px}
+.eyebrow{font-size:11px;color:var(--accent2);font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+h1{font-size:clamp(24px,3vw,32px);letter-spacing:-.04em;margin:7px 0 5px}
+.subtitle{color:var(--muted);font-size:13px}
+.header-actions{display:flex;align-items:center;gap:10px}
+.user-chip{display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:#111713;max-width:280px}
+.avatar{width:32px;height:32px;border-radius:10px;background:#382515;color:var(--accent2);display:grid;place-items:center;font-weight:800}
+.user-meta{min-width:0}.user-meta strong{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.user-meta span{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.btn{border:1px solid #78451f;border-radius:10px;padding:10px 14px;background:linear-gradient(135deg,#ff9d39,#f07818);color:#1d1007;font-weight:800;cursor:pointer;transition:transform .18s,filter .18s}
+.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn.secondary{background:#171d19;color:#e7eee8;border-color:var(--line)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.stat,.panel{background:linear-gradient(145deg,rgba(23,29,25,.96),rgba(17,22,19,.96));border:1px solid var(--line);border-radius:17px;box-shadow:0 12px 35px #00000018}
+.stat{padding:19px 20px;position:relative;overflow:hidden}
+.stat:after{content:"";position:absolute;width:100px;height:100px;right:-38px;top:-45px;border-radius:50%;background:#ff8a2410}
+.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;font-weight:650}
+.stat-icon{width:32px;height:32px;border-radius:10px;background:#ff92201a;color:var(--accent2);display:grid;place-items:center;font-size:16px}
+.stat strong{display:block;font-size:clamp(25px,3vw,32px);letter-spacing:-.04em;margin-top:15px;font-weight:800}
+.stat-note{font-size:11px;color:var(--muted);margin-top:5px}
+.content-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,.85fr);gap:16px;margin-top:16px}
+.panel{padding:20px;min-width:0;scroll-margin-top:20px}
+.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px}
+.panel h2{font-size:15px;margin:0;font-weight:750;letter-spacing:-.01em}
+.panel-desc{font-size:11px;color:var(--muted);margin-top:5px}
+.pill{font-size:10px;color:var(--green);background:#69d69a13;border:1px solid #69d69a30;padding:5px 8px;border-radius:20px;white-space:nowrap}
+.chart-wrap{overflow-x:auto;padding:5px 0 20px}
+.chart{height:170px;min-width:440px;display:flex;align-items:end;gap:7px;border-bottom:1px solid #303a33;padding:8px 2px 0}
+.bar{flex:1;min-width:7px;max-width:34px;background:linear-gradient(180deg,#ffb15c,#e96b18);border-radius:7px 7px 2px 2px;position:relative;transition:filter .2s}
+.bar:hover{filter:brightness(1.2)}
+.bar span{position:absolute;top:calc(100% + 9px);left:50%;transform:translateX(-50%);font-size:9px;color:var(--muted);white-space:nowrap}
+.status-list{display:grid;gap:12px}
+.status-row{display:flex;justify-content:space-between;gap:12px;color:#c8d0ca;font-size:12px}
+.status-row strong{color:var(--text)}
+.status-track{height:6px;background:#252e28;border-radius:10px;overflow:hidden;margin-top:7px}
+.status-fill{height:100%;background:linear-gradient(90deg,#e96b18,#ffb15c);border-radius:10px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;text-align:left;min-width:600px}
+th{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#89958c;font-weight:750}
+td,th{padding:13px 12px;border-bottom:1px solid #263029;font-size:12px;vertical-align:top}
+td{color:#d5ddd7}tbody tr:hover{background:#ffffff05}
+.empty{color:var(--muted);text-align:center;padding:22px}
+.console{background:#080d0a;border:1px solid #2b3a30;border-radius:14px;overflow:hidden;box-shadow:inset 0 1px #ffffff08,0 12px 35px #0005}
+.console-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 14px;background:#111914;border-bottom:1px solid #26342b}
+.console-lights{display:flex;gap:6px}.console-lights i{width:8px;height:8px;border-radius:50%;background:#536057}.console-lights i:first-child{background:#ff6b61}.console-lights i:nth-child(2){background:#ffc15a}.console-lights i:nth-child(3){background:#55c987}
+.console-title{font:11px ui-monospace,SFMono-Regular,Consolas,monospace;color:#a9b9ad;letter-spacing:.08em}
+.console-live{font:10px ui-monospace,monospace;color:#6fdb9c}.console-live:before{content:"";display:inline-block;width:6px;height:6px;background:#60d58e;border-radius:50%;margin-right:6px;box-shadow:0 0 9px #60d58e}
+.console-tools{display:flex;gap:8px;align-items:center;padding:12px;border-bottom:1px solid #202c24;background:#0d130f}
+.console-tools input{flex:1;background:#080d0a;border-color:#29382e;padding:9px 11px;font:12px ui-monospace,monospace}
+.console-tools select{background:#080d0a;color:#c9d6cc;border:1px solid #29382e;border-radius:9px;padding:9px 10px;font:11px ui-monospace,monospace;max-width:145px}
+.console-count{padding:8px 13px;color:#718078;font:10px ui-monospace,monospace;border-bottom:1px solid #202c24}
+.console-body{max-height:430px;overflow:auto;padding:5px 0;font:12px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;scrollbar-color:#34473a #0a100c}
+.log-line{display:grid;grid-template-columns:145px 58px minmax(105px,1fr) minmax(130px,1.5fr);gap:10px;padding:8px 13px;border-bottom:1px solid #ffffff08;align-items:start}
+.log-line:hover{background:#ffffff07}.log-time{color:#718078;white-space:nowrap}.log-level{font-size:10px;font-weight:800;letter-spacing:.08em}.log-level.info{color:#77b9ff}.log-level.success{color:#6ddd9b}.log-level.warn{color:#ffc36b}.log-level.error{color:#ff8585}.log-event{color:#d9e6dc;overflow-wrap:anywhere}.log-user{color:#8ea096;overflow-wrap:anywhere}.log-details{grid-column:3/5;color:#84948a;white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px;margin-top:-5px}
+.console-empty{padding:30px 15px;text-align:center;color:#75847a;font:12px ui-monospace,monospace}
+.console-footer{padding:9px 13px;border-top:1px solid #202c24;color:#637269;font:10px ui-monospace,monospace;display:flex;justify-content:space-between;gap:8px}
+@media(max-width:680px){.console-tools{flex-wrap:wrap}.console-tools input{flex-basis:100%}.console-tools select{flex:1;max-width:none}.console-body{max-height:520px}.log-line{grid-template-columns:1fr auto;gap:2px 9px;padding:10px 12px}.log-time{grid-column:1;color:#718078}.log-level{grid-column:2;grid-row:1;text-align:right}.log-event{grid-column:1/-1;font-size:12px}.log-user{grid-column:1/-1;font-size:11px}.log-details{grid-column:1/-1;margin-top:2px}.console-footer{font-size:9px}}
+.manage-row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+input{min-width:0;flex:1;border:1px solid var(--line);border-radius:10px;padding:12px 13px;background:#0d120f;color:var(--text);outline:none}
+input:focus{border-color:#a65b25;box-shadow:0 0 0 3px #ff8a2418}
+.admin-list{display:grid;gap:8px;margin-top:15px}
+.admin-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 12px;background:#101612;border:1px solid var(--line);border-radius:10px;font-size:12px;overflow-wrap:anywhere}
+.admin-item .btn{padding:7px 10px;font-size:11px;flex:none}
+.mobile-brand{display:none}
+@media(max-width:980px){.sidebar{width:210px}.main{margin-left:210px;padding:25px 22px}.content-grid{grid-template-columns:1fr}}
+@media(max-width:680px){
+ .sidebar{position:sticky;top:0;inset:auto;width:100%;height:auto;padding:10px 13px;border-right:0;border-bottom:1px solid var(--line);background:#101511f2}
+ .brand{padding:0 3px 9px}.brand-mark{width:34px;height:34px;border-radius:11px}.brand-name{font-size:12px}.brand-sub{font-size:9px}
+ .nav-label,.sidebar-bottom{display:none}.nav{display:flex;gap:5px;overflow-x:auto;padding-bottom:1px;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}
+ .nav a{flex:none;padding:9px 11px;font-size:11px;gap:7px;white-space:nowrap;background:#171d19}.nav a.active{background:#352416}
+ .nav-icon{font-size:13px;width:auto}
+ .main{margin:0;padding:22px 14px 36px}
+ .header{align-items:flex-start;margin-bottom:19px}.header-actions{flex:none}.user-chip{padding:6px;border:0;background:transparent}.user-meta{display:none}.avatar{width:34px;height:34px}
+ .header .btn{padding:9px 11px;font-size:11px}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .stat{padding:14px;border-radius:14px}.stat:first-child{grid-column:span 2}
+ .stat strong{font-size:25px;margin-top:10px}.stat-top{font-size:11px}
+ .content-grid{gap:12px;margin-top:12px}.panel{padding:15px;border-radius:14px}
+ .panel h2{font-size:14px}.chart{height:145px}
+ .manage-row{align-items:stretch}.manage-row input{flex-basis:100%}.manage-row .btn{width:100%}
+}
+@media(max-width:380px){.nav a{padding:8px 9px;font-size:10px}.stats{grid-template-columns:1fr}.stat:first-child{grid-column:auto}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="brand-mark">S</div><div><div class="brand-name">SLIVAWORLD</div><div class="brand-sub">CONTROL CENTER</div></div></div>
+ <div class="nav-label">Рабочее пространство</div>
+ <nav class="nav">
+  <a class="active" href="#overview"><span class="nav-icon">▦</span>Обзор</a>
+  <a href="#sales"><span class="nav-icon">◷</span>Продажи</a>
+  <a href="#events"><span class="nav-icon">≡</span>Журнал событий</a>
+  <a href="#manage" id="manageNav" hidden><span class="nav-icon">♙</span>Администраторы</a>
+  <a href="/" class="site-return"><span class="nav-icon">↗</span>Вернуться на сайт</a>
+ </nav>
+ <div class="sidebar-bottom"><div><span class="status-dot"></span><strong style="font-size:12px">Система активна</strong></div><small>SlivaWorld Store · Admin</small></div>
+</aside>
+<main class="main">
+ <header class="header" id="overview">
+  <div><div class="eyebrow">Панель управления</div><h1>Добро пожаловать 👋</h1><div class="subtitle">Общая статистика и управление магазином</div></div>
+  <div class="header-actions"><div class="user-chip"><div class="avatar" id="avatar">S</div><div class="user-meta"><strong id="who">Загрузка...</strong><span>Администратор</span></div></div><button class="btn secondary" onclick="location.href='/'">← Вернуться на сайт</button></div>
+ </header>
+ <section class="stats">
+  <article class="stat"><div class="stat-top"><span>Пользователи</span><span class="stat-icon">♙</span></div><strong id="users">—</strong><div class="stat-note">Всего аккаунтов в магазине</div></article>
+  <article class="stat"><div class="stat-top"><span>Выручка</span><span class="stat-icon">₽</span></div><strong id="revenue">—</strong><div class="stat-note">Сумма зарегистрированных оплат</div></article>
+  <article class="stat"><div class="stat-top"><span>Заказы</span><span class="stat-icon">▤</span></div><strong id="orders">—</strong><div class="stat-note">Всего заказов</div></article>
+ </section>
+ <div class="content-grid" id="sales">
+  <section class="panel"><div class="panel-head"><div><h2>Динамика покупок</h2><div class="panel-desc">Активность за последние 30 дней</div></div><span class="pill">30 дней</span></div><div class="chart-wrap"><div class="chart" id="chart"></div></div></section>
+  <section class="panel"><div class="panel-head"><div><h2>Статусы заказов</h2><div class="panel-desc">Распределение по состояниям</div></div></div><div id="statuses" class="status-list"><div class="empty">Загрузка...</div></div></section>
+ </div>
+ <section class="panel" id="events" style="margin-top:16px"><div class="panel-head"><div><h2>Системная консоль</h2><div class="panel-desc">Журнал событий магазина в формате live-terminal</div></div><span class="pill">AUDIT LOG</span></div><div class="console"><div class="console-top"><div style="display:flex;align-items:center;gap:11px"><div class="console-lights"><i></i><i></i><i></i></div><span class="console-title">SLIVAWORLD / SYSTEM.LOG</span></div><span class="console-live">LOG STREAM</span></div><div class="console-tools"><input id="logSearch" type="search" placeholder="Поиск по событию, пользователю или деталям..." oninput="renderLogs()"><select id="logFilter" onchange="renderLogs()"><option value="all">Все события</option><option value="success">Успешные</option><option value="warn">Предупреждения</option><option value="error">Ошибки</option><option value="info">Информация</option></select><button class="btn secondary" type="button" onclick="refreshLogs()">↻ Обновить</button></div><div class="console-count" id="logCount">ОЖИДАНИЕ СОБЫТИЙ...</div><div class="console-body" id="logs"><div class="console-empty">Подключение к журналу...</div></div><div class="console-footer"><span>READ ONLY · SERVER AUDIT</span><span id="logUpdated">ОЖИДАНИЕ</span></div></div></section>
+ <section class="panel" id="manage" hidden style="margin-top:16px"><div class="panel-head"><div><h2>Управление администраторами</h2><div class="panel-desc">Добавление доступа для пользователей, вошедших через Google</div></div></div><div class="manage-row"><input id="adminEmail" type="email" placeholder="Google-почта нового администратора"><button class="btn" onclick="addAdmin()">Добавить администратора</button></div><div id="admins" class="admin-list"></div></section>
+</main>
+</div>
+<script>
+async function api(url,options={}){const r=await fetch(url,{...options,headers:{'Content-Type':'application/json',...(options.headers||{})}});const d=await r.json();if(!r.ok)throw new Error(d.error||'Ошибка');return d}
+function safe(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function load(){
+ try{
+  const me=await api('/api/me');if(!me.isAdmin){location.href='/';return}
+  const name=me.user.display_name||me.user.email||'Администратор';
+  document.getElementById('who').textContent=name+' · '+me.user.email;
+  document.getElementById('avatar').textContent=String(name).trim().charAt(0).toUpperCase()||'S';
+  const s=await api('/api/admin/stats');
+  document.getElementById('users').textContent=Number(s.users||0).toLocaleString('ru-RU');
+  document.getElementById('revenue').textContent=Number(s.revenue||0).toLocaleString('ru-RU')+' ₽';
+  document.getElementById('orders').textContent=s.orders.reduce((n,x)=>n+Number(x.count||0),0).toLocaleString('ru-RU');
+  const total=s.orders.reduce((n,x)=>n+Number(x.count||0),0);
+  document.getElementById('statuses').innerHTML=s.orders.length?s.orders.map(x=>{const count=Number(x.count||0),pct=total?count/total*100:0;return '<div><div class="status-row"><span>'+safe(x.status)+'</span><strong>'+count+'</strong></div><div class="status-track"><div class="status-fill" style="width:'+pct+'%"></div></div></div>'}).join(''):'<div class="empty">Заказов пока нет</div>';
+  const max=Math.max(1,...s.daily.map(x=>Number(x.count)));
+  document.getElementById('chart').innerHTML=s.daily.map(x=>'<div class="bar" style="height:'+Math.max(3,Number(x.count)/max*135)+'px" title="'+Number(x.count)+' покупок"><span>'+new Date(x.day).toLocaleDateString('ru-RU',{day:'2-digit',month:'2-digit'})+'</span></div>').join('')||'<div class="empty">Нет данных за этот период</div>';
+  await refreshLogs();
+  if(me.isOwner){document.getElementById('manage').hidden=false;document.getElementById('manageNav').hidden=false;await loadAdmins()}
+ }catch(e){document.getElementById('who').textContent=e.message}
+}
+let auditLogs=[];
+function logLevel(x){const a=String(x.action||'').toLowerCase();if(/error|fail|denied|reject|ошиб|неудач|отказ/.test(a))return 'error';if(/remove|delete|ban|mute|warn|удал|снят|блок|предупреж/.test(a))return 'warn';if(/add|create|login|purchase|paid|success|добав|созда|вход|покуп|оплат/.test(a))return 'success';return 'info'}
+function renderLogs(){
+ const q=(document.getElementById('logSearch')?.value||'').trim().toLowerCase(),filter=document.getElementById('logFilter')?.value||'all';
+ const rows=auditLogs.filter(x=>{const level=logLevel(x),hay=[x.email,x.action,JSON.stringify(x.details||{})].join(' ').toLowerCase();return (filter==='all'||level===filter)&&(!q||hay.includes(q))});
+ document.getElementById('logCount').textContent='ПОКАЗАНО '+rows.length+' / '+auditLogs.length+' ЗАПИСЕЙ';
+ document.getElementById('logs').innerHTML=rows.map(x=>{const level=logLevel(x),label={info:'INFO',success:'OK',warn:'WARN',error:'ERROR'}[level],time=new Date(x.created_at).toLocaleString('ru-RU');let details='';try{details=typeof x.details==='string'?x.details:JSON.stringify(x.details||{} ,null,2)}catch(_){details=String(x.details||'')}return '<div class="log-line"><span class="log-time">'+safe(time)+'</span><span class="log-level '+level+'">['+label+']</span><span class="log-event">'+safe(x.action||'Событие')+'</span><span class="log-user">'+safe(x.email||'system')+'</span>'+(details&&details!=='{}'?'<span class="log-details">'+safe(details)+'</span>':'')+'</div>'}).join('')||'<div class="console-empty">НЕТ ЗАПИСЕЙ ПО ЭТОМУ ФИЛЬТРУ</div>';
+ document.getElementById('logUpdated').textContent='ОБНОВЛЕНО '+new Date().toLocaleTimeString('ru-RU');
+}
+async function refreshLogs(){try{const l=await api('/api/admin/logs');auditLogs=Array.isArray(l.logs)?l.logs:[];renderLogs()}catch(e){document.getElementById('logs').innerHTML='<div class="console-empty">ОШИБКА ЗАГРУЗКИ: '+safe(e.message)+'</div>';document.getElementById('logCount').textContent='STREAM ERROR'}}
+async function loadAdmins(){const d=await api('/api/admin/admins');document.getElementById('admins').innerHTML=d.admins.map(a=>'<div class="admin-item"><span>'+safe(a.email)+'</span><button class="btn secondary" onclick="removeAdmin('+Number(a.user_id)+')">Убрать</button></div>').join('')||'<div class="empty">Дополнительных администраторов нет.</div>'}
+async function addAdmin(){try{await api('/api/admin/admins',{method:'POST',body:JSON.stringify({email:document.getElementById('adminEmail').value})});document.getElementById('adminEmail').value='';await loadAdmins()}catch(e){alert(e.message)}}
+async function removeAdmin(id){if(!confirm('Убрать администратора?'))return;try{await api('/api/admin/admins/'+id,{method:'DELETE'});await loadAdmins()}catch(e){alert(e.message)}}
+document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('.nav a').forEach(n=>n.classList.remove('active'));a.classList.add('active')}));
+load();
+</script>
+</body>
+</html>
