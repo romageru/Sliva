@@ -67,6 +67,21 @@ th{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#89958c;fon
 td,th{padding:13px 12px;border-bottom:1px solid #263029;font-size:12px;vertical-align:top}
 td{color:#d5ddd7}tbody tr:hover{background:#ffffff05}
 .empty{color:var(--muted);text-align:center;padding:22px}
+.console{background:#080d0a;border:1px solid #2b3a30;border-radius:14px;overflow:hidden;box-shadow:inset 0 1px #ffffff08,0 12px 35px #0005}
+.console-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 14px;background:#111914;border-bottom:1px solid #26342b}
+.console-lights{display:flex;gap:6px}.console-lights i{width:8px;height:8px;border-radius:50%;background:#536057}.console-lights i:first-child{background:#ff6b61}.console-lights i:nth-child(2){background:#ffc15a}.console-lights i:nth-child(3){background:#55c987}
+.console-title{font:11px ui-monospace,SFMono-Regular,Consolas,monospace;color:#a9b9ad;letter-spacing:.08em}
+.console-live{font:10px ui-monospace,monospace;color:#6fdb9c}.console-live:before{content:"";display:inline-block;width:6px;height:6px;background:#60d58e;border-radius:50%;margin-right:6px;box-shadow:0 0 9px #60d58e}
+.console-tools{display:flex;gap:8px;align-items:center;padding:12px;border-bottom:1px solid #202c24;background:#0d130f}
+.console-tools input{flex:1;background:#080d0a;border-color:#29382e;padding:9px 11px;font:12px ui-monospace,monospace}
+.console-tools select{background:#080d0a;color:#c9d6cc;border:1px solid #29382e;border-radius:9px;padding:9px 10px;font:11px ui-monospace,monospace;max-width:145px}
+.console-count{padding:8px 13px;color:#718078;font:10px ui-monospace,monospace;border-bottom:1px solid #202c24}
+.console-body{max-height:430px;overflow:auto;padding:5px 0;font:12px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;scrollbar-color:#34473a #0a100c}
+.log-line{display:grid;grid-template-columns:145px 58px minmax(105px,1fr) minmax(130px,1.5fr);gap:10px;padding:8px 13px;border-bottom:1px solid #ffffff08;align-items:start}
+.log-line:hover{background:#ffffff07}.log-time{color:#718078;white-space:nowrap}.log-level{font-size:10px;font-weight:800;letter-spacing:.08em}.log-level.info{color:#77b9ff}.log-level.success{color:#6ddd9b}.log-level.warn{color:#ffc36b}.log-level.error{color:#ff8585}.log-event{color:#d9e6dc;overflow-wrap:anywhere}.log-user{color:#8ea096;overflow-wrap:anywhere}.log-details{grid-column:3/5;color:#84948a;white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px;margin-top:-5px}
+.console-empty{padding:30px 15px;text-align:center;color:#75847a;font:12px ui-monospace,monospace}
+.console-footer{padding:9px 13px;border-top:1px solid #202c24;color:#637269;font:10px ui-monospace,monospace;display:flex;justify-content:space-between;gap:8px}
+@media(max-width:680px){.console-tools{flex-wrap:wrap}.console-tools input{flex-basis:100%}.console-tools select{flex:1;max-width:none}.console-body{max-height:520px}.log-line{grid-template-columns:1fr auto;gap:2px 9px;padding:10px 12px}.log-time{grid-column:1;color:#718078}.log-level{grid-column:2;grid-row:1;text-align:right}.log-event{grid-column:1/-1;font-size:12px}.log-user{grid-column:1/-1;font-size:11px}.log-details{grid-column:1/-1;margin-top:2px}.console-footer{font-size:9px}}
 .manage-row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
 input{min-width:0;flex:1;border:1px solid var(--line);border-radius:10px;padding:12px 13px;background:#0d120f;color:var(--text);outline:none}
 input:focus{border-color:#a65b25;box-shadow:0 0 0 3px #ff8a2418}
@@ -121,7 +136,7 @@ input:focus{border-color:#a65b25;box-shadow:0 0 0 3px #ff8a2418}
   <section class="panel"><div class="panel-head"><div><h2>Динамика покупок</h2><div class="panel-desc">Активность за последние 30 дней</div></div><span class="pill">30 дней</span></div><div class="chart-wrap"><div class="chart" id="chart"></div></div></section>
   <section class="panel"><div class="panel-head"><div><h2>Статусы заказов</h2><div class="panel-desc">Распределение по состояниям</div></div></div><div id="statuses" class="status-list"><div class="empty">Загрузка...</div></div></section>
  </div>
- <section class="panel" id="events" style="margin-top:16px"><div class="panel-head"><div><h2>Журнал действий</h2><div class="panel-desc">Последние события и действия в системе</div></div><span class="pill">Аудит</span></div><div class="table-wrap"><table><thead><tr><th>Время</th><th>Пользователь</th><th>Событие</th><th>Детали</th></tr></thead><tbody id="logs"><tr><td colspan="4" class="empty">Загрузка...</td></tr></tbody></table></div></section>
+ <section class="panel" id="events" style="margin-top:16px"><div class="panel-head"><div><h2>Системная консоль</h2><div class="panel-desc">Журнал событий магазина в формате live-terminal</div></div><span class="pill">AUDIT LOG</span></div><div class="console"><div class="console-top"><div style="display:flex;align-items:center;gap:11px"><div class="console-lights"><i></i><i></i><i></i></div><span class="console-title">SLIVAWORLD / SYSTEM.LOG</span></div><span class="console-live">LOG STREAM</span></div><div class="console-tools"><input id="logSearch" type="search" placeholder="Поиск по событию, пользователю или деталям..." oninput="renderLogs()"><select id="logFilter" onchange="renderLogs()"><option value="all">Все события</option><option value="success">Успешные</option><option value="warn">Предупреждения</option><option value="error">Ошибки</option><option value="info">Информация</option></select><button class="btn secondary" type="button" onclick="refreshLogs()">↻ Обновить</button></div><div class="console-count" id="logCount">ОЖИДАНИЕ СОБЫТИЙ...</div><div class="console-body" id="logs"><div class="console-empty">Подключение к журналу...</div></div><div class="console-footer"><span>READ ONLY · SERVER AUDIT</span><span id="logUpdated">ОЖИДАНИЕ</span></div></div></section>
  <section class="panel" id="manage" hidden style="margin-top:16px"><div class="panel-head"><div><h2>Управление администраторами</h2><div class="panel-desc">Добавление доступа для пользователей, вошедших через Google</div></div></div><div class="manage-row"><input id="adminEmail" type="email" placeholder="Google-почта нового администратора"><button class="btn" onclick="addAdmin()">Добавить администратора</button></div><div id="admins" class="admin-list"></div></section>
 </main>
 </div>
@@ -142,11 +157,20 @@ async function load(){
   document.getElementById('statuses').innerHTML=s.orders.length?s.orders.map(x=>{const count=Number(x.count||0),pct=total?count/total*100:0;return '<div><div class="status-row"><span>'+safe(x.status)+'</span><strong>'+count+'</strong></div><div class="status-track"><div class="status-fill" style="width:'+pct+'%"></div></div></div>'}).join(''):'<div class="empty">Заказов пока нет</div>';
   const max=Math.max(1,...s.daily.map(x=>Number(x.count)));
   document.getElementById('chart').innerHTML=s.daily.map(x=>'<div class="bar" style="height:'+Math.max(3,Number(x.count)/max*135)+'px" title="'+Number(x.count)+' покупок"><span>'+new Date(x.day).toLocaleDateString('ru-RU',{day:'2-digit',month:'2-digit'})+'</span></div>').join('')||'<div class="empty">Нет данных за этот период</div>';
-  const l=await api('/api/admin/logs');
-  document.getElementById('logs').innerHTML=l.logs.map(x=>'<tr><td>'+safe(new Date(x.created_at).toLocaleString('ru-RU'))+'</td><td>'+safe(x.email||'система')+'</td><td>'+safe(x.action)+'</td><td>'+safe(JSON.stringify(x.details))+'</td></tr>').join('')||'<tr><td colspan="4" class="empty">Событий пока нет</td></tr>';
+  await refreshLogs();
   if(me.isOwner){document.getElementById('manage').hidden=false;document.getElementById('manageNav').hidden=false;await loadAdmins()}
  }catch(e){document.getElementById('who').textContent=e.message}
 }
+let auditLogs=[];
+function logLevel(x){const a=String(x.action||'').toLowerCase();if(/error|fail|denied|reject|ошиб|неудач|отказ/.test(a))return 'error';if(/remove|delete|ban|mute|warn|удал|снят|блок|предупреж/.test(a))return 'warn';if(/add|create|login|purchase|paid|success|добав|созда|вход|покуп|оплат/.test(a))return 'success';return 'info'}
+function renderLogs(){
+ const q=(document.getElementById('logSearch')?.value||'').trim().toLowerCase(),filter=document.getElementById('logFilter')?.value||'all';
+ const rows=auditLogs.filter(x=>{const level=logLevel(x),hay=[x.email,x.action,JSON.stringify(x.details||{})].join(' ').toLowerCase();return (filter==='all'||level===filter)&&(!q||hay.includes(q))});
+ document.getElementById('logCount').textContent='ПОКАЗАНО '+rows.length+' / '+auditLogs.length+' ЗАПИСЕЙ';
+ document.getElementById('logs').innerHTML=rows.map(x=>{const level=logLevel(x),label={info:'INFO',success:'OK',warn:'WARN',error:'ERROR'}[level],time=new Date(x.created_at).toLocaleString('ru-RU');let details='';try{details=typeof x.details==='string'?x.details:JSON.stringify(x.details||{} ,null,2)}catch(_){details=String(x.details||'')}return '<div class="log-line"><span class="log-time">'+safe(time)+'</span><span class="log-level '+level+'">['+label+']</span><span class="log-event">'+safe(x.action||'Событие')+'</span><span class="log-user">'+safe(x.email||'system')+'</span>'+(details&&details!=='{}'?'<span class="log-details">'+safe(details)+'</span>':'')+'</div>'}).join('')||'<div class="console-empty">НЕТ ЗАПИСЕЙ ПО ЭТОМУ ФИЛЬТРУ</div>';
+ document.getElementById('logUpdated').textContent='ОБНОВЛЕНО '+new Date().toLocaleTimeString('ru-RU');
+}
+async function refreshLogs(){try{const l=await api('/api/admin/logs');auditLogs=Array.isArray(l.logs)?l.logs:[];renderLogs()}catch(e){document.getElementById('logs').innerHTML='<div class="console-empty">ОШИБКА ЗАГРУЗКИ: '+safe(e.message)+'</div>';document.getElementById('logCount').textContent='STREAM ERROR'}}
 async function loadAdmins(){const d=await api('/api/admin/admins');document.getElementById('admins').innerHTML=d.admins.map(a=>'<div class="admin-item"><span>'+safe(a.email)+'</span><button class="btn secondary" onclick="removeAdmin('+Number(a.user_id)+')">Убрать</button></div>').join('')||'<div class="empty">Дополнительных администраторов нет.</div>'}
 async function addAdmin(){try{await api('/api/admin/admins',{method:'POST',body:JSON.stringify({email:document.getElementById('adminEmail').value})});document.getElementById('adminEmail').value='';await loadAdmins()}catch(e){alert(e.message)}}
 async function removeAdmin(id){if(!confirm('Убрать администратора?'))return;try{await api('/api/admin/admins/'+id,{method:'DELETE'});await loadAdmins()}catch(e){alert(e.message)}}
