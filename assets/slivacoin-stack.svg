@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 280" role="img" aria-label="Стопка оранжевых SlivaCoin">
+<defs>
+ <linearGradient id="gold" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#fff0a6"/><stop offset=".28" stop-color="#ffb23d"/><stop offset=".68" stop-color="#f47713"/><stop offset="1" stop-color="#8e3508"/></linearGradient>
+ <linearGradient id="side" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d75d0c"/><stop offset="1" stop-color="#612307"/></linearGradient>
+ <radialGradient id="halo"><stop stop-color="#ff8a19" stop-opacity=".34"/><stop offset="1" stop-color="#ff8a19" stop-opacity="0"/></radialGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="9"/><feOffset dy="9"/><feComponentTransfer><feFuncA type="linear" slope=".48"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<ellipse cx="235" cy="151" rx="210" ry="125" fill="url(#halo)"/>
+<g opacity=".35" fill="#ffad45"><path d="M52 65h18v18H52zM380 49h13v13h-13zM398 201h20v20h-20zM74 204h12v12H74z"/></g>
+<g filter="url(#shadow)">
+ <g transform="translate(76 108)">
+  <path d="M0 22v62c0 17 48 31 108 31s108-14 108-31V22" fill="url(#side)" stroke="#ffb34d" stroke-width="3"/>
+  <ellipse cx="108" cy="22" rx="108" ry="31" fill="#9d430c" stroke="#ffcc70" stroke-width="4"/>
+  <ellipse cx="108" cy="16" rx="91" ry="22" fill="url(#gold)" stroke="#ffe2a1" stroke-width="3"/>
+  <ellipse cx="108" cy="16" rx="70" ry="15" fill="none" stroke="#9e470c" stroke-width="3" opacity=".65"/>
+  <path d="M84 3h16v9H84v18h-14V-5h50V8h-36zM112 3h23v13h-23z" fill="#8d3a09" opacity=".9"/>
+ </g>
+ <g transform="translate(174 72)">
+  <path d="M0 22v72c0 17 46 30 103 30s103-13 103-30V22" fill="url(#side)" stroke="#ffb34d" stroke-width="3"/>
+  <ellipse cx="103" cy="22" rx="103" ry="30" fill="#a94b0d" stroke="#ffd17e" stroke-width="4"/>
+  <ellipse cx="103" cy="16" rx="87" ry="22" fill="url(#gold)" stroke="#fff0b4" stroke-width="3"/>
+  <ellipse cx="103" cy="16" rx="67" ry="14" fill="none" stroke="#9e470c" stroke-width="3" opacity=".65"/>
+ </g>
+ <g transform="translate(150 31)">
+  <path d="M0 22v69c0 17 44 29 98 29s98-12 98-29V22" fill="url(#side)" stroke="#ffb34d" stroke-width="3"/>
+  <ellipse cx="98" cy="22" rx="98" ry="29" fill="#b6520e" stroke="#ffd17e" stroke-width="4"/>
+  <ellipse cx="98" cy="16" rx="83" ry="21" fill="url(#gold)" stroke="#fff1b9" stroke-width="3"/>
+  <ellipse cx="98" cy="16" rx="63" ry="13" fill="none" stroke="#9e470c" stroke-width="3" opacity=".65"/>
+  <path d="M79 2h15v9H79v20H64V-5h48V9H79zM109 2h19v14h-19z" fill="#8d3a09" opacity=".92"/>
+ </g>
+</g>
+<path d="M33 247h74M353 247h74" stroke="#ff8a1c" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/>
+<circle cx="32" cy="247" r="4" fill="#ffb64c"/><circle cx="428" cy="247" r="4" fill="#ffb64c"/>
+</svg>
