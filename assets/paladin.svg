@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-label="PALADIN Minecraft rank artwork">
+<defs>
+ <radialGradient id="bg" cx="50%" cy="42%" r="72%"><stop stop-color="#56b8cf" stop-opacity=".42"/><stop offset="1" stop-color="#123e4d"/></radialGradient>
+ <linearGradient id="floor" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#56b8cf" stop-opacity=".3"/><stop offset="1" stop-color="#080b0a" stop-opacity="0"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="13" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#fff" stroke-opacity=".045" stroke-width="1"/></pattern>
+</defs>
+<rect width="600" height="400" fill="#0b0d0c"/><rect width="600" height="400" fill="url(#bg)"/><rect width="600" height="400" fill="url(#grid)"/>
+<path d="M0 315L155 250L300 320L450 245L600 310V400H0Z" fill="url(#floor)"/>
+<g opacity=".25" fill="#56b8cf"><path d="M55 82h42v42H55zM503 60h28v28h-28zM490 284h54v18h-54zM90 270h22v22H90z"/></g>
+<g transform="translate(300 178)" filter="url(#glow)"><path d="M0-39L29-27V-2Q27 23 0 40Q-27 23-29-2V-27Z" fill="#328ba2" stroke="#b5f3ff" stroke-width="3"/><path d="M0-23V23M-16 0H16" stroke="#e4fbff" stroke-width="7"/><path d="M0-13L9 0L0 13L-9 0Z" fill="#ffdb8b"/></g>
+<g fill="#fff" opacity=".55"><circle cx="105" cy="145" r="2"/><circle cx="477" cy="125" r="2"/><circle cx="430" cy="225" r="1.5"/><circle cx="165" cy="215" r="1.5"/></g>
+<path d="M32 32H90M32 32V90M568 32H510M568 32V90M32 368H90M32 368V310M568 368H510M568 368V310" fill="none" stroke="#56b8cf" stroke-opacity=".65" stroke-width="2"/>
+<text x="36" y="342" fill="#fff" font-family="Arial,sans-serif" font-size="22" font-weight="800" letter-spacing="4">PALADIN</text><text x="38" y="365" fill="#56b8cf" font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="3">GUARDIAN'S OATH</text>
+<text x="562" y="356" text-anchor="end" fill="#fff" fill-opacity=".4" font-family="Arial,sans-serif" font-size="10" letter-spacing="2">SLIVAWORLD</text>
+</svg>
