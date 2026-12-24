@@ -107,6 +107,34 @@ input:focus{border-color:#a65b25;box-shadow:0 0 0 3px #ff8a2418}
  .manage-row{align-items:stretch}.manage-row input{flex-basis:100%}.manage-row .btn{width:100%}
 }
 @media(max-width:380px){.nav a{padding:8px 9px;font-size:10px}.stats{grid-template-columns:1fr}.stat:first-child{grid-column:auto}}
+
+/* Minecraft server console — UI shell, connection is intentionally not configured yet */
+.server-console{background:#090b10;border:1px solid #46345d;border-radius:15px;overflow:hidden;box-shadow:inset 0 1px #ffffff08,0 14px 38px #0005}
+.server-console-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 15px;background:linear-gradient(100deg,#21172d,#15131d);border-bottom:1px solid #382a49}
+.server-console-brand{display:flex;align-items:center;gap:11px;min-width:0}
+.server-console-mark{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:linear-gradient(145deg,#70449a,#39234f);color:#f2dfff;font-size:17px}
+.server-console-title{font:700 12px ui-monospace,Consolas,monospace;letter-spacing:.07em;color:#eee4f8}
+.server-console-sub{font-size:10px;color:#9688a5;margin-top:3px}
+.server-disconnected{display:inline-flex;align-items:center;gap:7px;padding:6px 9px;border:1px solid #a66a354d;border-radius:20px;background:#a66a3512;color:#ffbd7b;font:800 9px ui-monospace,monospace;letter-spacing:.07em;white-space:nowrap}
+.server-disconnected:before{content:"";width:6px;height:6px;border-radius:50%;background:#f0a45e;box-shadow:0 0 9px #f0a45e}
+.server-console-meta{display:flex;gap:8px;flex-wrap:wrap;padding:11px 14px;background:#0d0d14;border-bottom:1px solid #25202e}
+.server-meta-chip{padding:6px 9px;border:1px solid #30283b;border-radius:8px;color:#a99bb7;font:10px ui-monospace,monospace}
+.server-terminal{min-height:270px;max-height:430px;overflow:auto;padding:17px;background:radial-gradient(ellipse at 10% 0%,#2a1b391c,transparent 55%),#090b10;color:#b7c4b9;font:12px/1.8 ui-monospace,SFMono-Regular,Consolas,monospace}
+.server-terminal-line{display:flex;gap:10px;flex-wrap:wrap}
+.server-terminal-time{color:#6f687c}
+.server-terminal-info{color:#b79ad8}
+.server-terminal-warn{color:#e8b77d}
+.server-terminal-empty{min-height:230px;display:grid;place-content:center;text-align:center;gap:9px;color:#91869d}
+.server-terminal-empty strong{color:#d6c8e4;font-size:13px;font-weight:650}
+.server-terminal-empty span{max-width:390px;font-size:11px;line-height:1.6}
+.server-command-row{display:flex;gap:9px;align-items:center;padding:12px 14px;background:#111019;border-top:1px solid #2b2335}
+.server-prompt{color:#bd91e8;font:700 13px ui-monospace,monospace}
+.server-command-row input{background:#090b10;border-color:#3b3048;color:#cfc5da;font:12px ui-monospace,monospace}
+.server-command-row input:disabled{opacity:.58;cursor:not-allowed}
+.server-command-row .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.server-console-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px 14px;background:#0c0c12;color:#756c80;font:10px ui-monospace,monospace}
+@media(max-width:680px){.server-console-head{align-items:flex-start}.server-console-brand{gap:8px}.server-console-title{font-size:10px}.server-terminal{min-height:245px;padding:13px}.server-command-row{flex-wrap:wrap}.server-command-row input{flex-basis:calc(100% - 28px)}.server-command-row .btn{width:100%}}
+
 </style>
 </head>
 <body>
@@ -118,6 +146,7 @@ input:focus{border-color:#a65b25;box-shadow:0 0 0 3px #ff8a2418}
   <a class="active" href="#overview"><span class="nav-icon">▦</span>Обзор</a>
   <a href="#sales"><span class="nav-icon">◷</span>Продажи</a>
   <a href="#events"><span class="nav-icon">≡</span>Журнал событий</a>
+  <a href="#serverConsole"><span class="nav-icon">⌘</span>Консоль сервера</a>
   <a href="#manage" id="manageNav" hidden><span class="nav-icon">♙</span>Администраторы</a>
   <a href="/" class="site-return"><span class="nav-icon">↗</span>Вернуться на сайт</a>
  </nav>
@@ -138,6 +167,23 @@ input:focus{border-color:#a65b25;box-shadow:0 0 0 3px #ff8a2418}
   <section class="panel"><div class="panel-head"><div><h2>Статусы заказов</h2><div class="panel-desc">Распределение по состояниям</div></div></div><div id="statuses" class="status-list"><div class="empty">Загрузка...</div></div></section>
  </div>
  <section class="panel" id="system" style="margin-top:16px"><div class="panel-head"><div><h2>Состояние системы</h2><div class="panel-desc">Проверка доступности основных компонентов магазина</div></div><button class="btn secondary" type="button" onclick="refreshSystemStatus()">↻ Проверить</button></div><div class="system-grid"><div class="system-check"><div class="system-check-top"><span>API сервера</span><span class="system-badge" id="apiBadge">CHECK</span></div><strong id="apiValue">Проверяем...</strong><small>Ответ /api/status</small></div><div class="system-check"><div class="system-check-top"><span>База данных</span><span class="system-badge" id="dbBadge">CHECK</span></div><strong id="dbValue">Проверяем...</strong><small>Подключение настроено</small></div><div class="system-check"><div class="system-check-top"><span>Google OAuth</span><span class="system-badge" id="oauthBadge">CHECK</span></div><strong id="oauthValue">Проверяем...</strong><small>Вход через Google</small></div></div><div class="system-foot"><span>Проверка не раскрывает секретные настройки.</span><span id="systemUpdated">Ещё не проверено</span></div></section><section class="panel" id="events" style="margin-top:16px"><div class="panel-head"><div><h2>Системная консоль</h2><div class="panel-desc">Журнал событий магазина в формате live-terminal</div></div><span class="pill">AUDIT LOG</span></div><div class="console"><div class="console-top"><div style="display:flex;align-items:center;gap:11px"><div class="console-lights"><i></i><i></i><i></i></div><span class="console-title">SLIVAWORLD / SYSTEM.LOG</span></div><span class="console-live">LOG STREAM</span></div><div class="console-tools"><input id="logSearch" type="search" placeholder="Поиск по событию, пользователю или деталям..." oninput="renderLogs()"><select id="logFilter" onchange="renderLogs()"><option value="all">Все события</option><option value="success">Успешные</option><option value="warn">Предупреждения</option><option value="error">Ошибки</option><option value="info">Информация</option></select><button class="btn secondary" type="button" onclick="refreshLogs()">↻ Обновить</button></div><div class="console-count" id="logCount">ОЖИДАНИЕ СОБЫТИЙ...</div><div class="console-body" id="logs"><div class="console-empty">Подключение к журналу...</div></div><div class="console-footer"><span>READ ONLY · SERVER AUDIT</span><span id="logUpdated">ОЖИДАНИЕ</span></div></div></section>
+
+ <section class="panel" id="serverConsole" style="margin-top:16px">
+  <div class="panel-head"><div><h2>Консоль Minecraft-сервера</h2><div class="panel-desc">Отдельная консоль игрового сервера SlivaWorld</div></div><span class="pill" style="color:#c7a5e8;border-color:#76549a55;background:#76549a16">SERVER TERMINAL</span></div>
+  <div class="server-console">
+   <div class="server-console-head">
+    <div class="server-console-brand"><div class="server-console-mark">⌘</div><div><div class="server-console-title">SLIVAWORLD / MINECRAFT.SERVER</div><div class="server-console-sub">Панель управления игровым сервером</div></div></div>
+    <span class="server-disconnected">НЕ ПОДКЛЮЧЕНА</span>
+   </div>
+   <div class="server-console-meta"><span class="server-meta-chip">ИГРА · MINECRAFT</span><span class="server-meta-chip">ВЕРСИЯ · 1.21.4</span><span class="server-meta-chip">СОЕДИНЕНИЕ · ОЖИДАЕТ НАСТРОЙКИ</span></div>
+   <div class="server-terminal" id="serverTerminal" aria-live="polite">
+    <div class="server-terminal-empty"><strong>Консоль пока не подключена</strong><span>Интерфейс готов. Когда настроим безопасное соединение с сервером, здесь появятся реальные сообщения запуска, события и ответы сервера.</span></div>
+   </div>
+   <div class="server-command-row"><span class="server-prompt">&gt;</span><input type="text" placeholder="Команды станут доступны после подключения..." disabled aria-label="Команда сервера"><button class="btn" type="button" disabled>Отправить</button></div>
+   <div class="server-console-foot"><span>CONNECTION: OFFLINE</span><span>КОМАНДЫ ОТКЛЮЧЕНЫ ДО ПОДКЛЮЧЕНИЯ</span></div>
+  </div>
+ </section>
+
  <section class="panel" id="manage" hidden style="margin-top:16px"><div class="panel-head"><div><h2>Управление администраторами</h2><div class="panel-desc">Добавление доступа для пользователей, вошедших через Google</div></div></div><div class="manage-row"><input id="adminEmail" type="email" placeholder="Google-почта нового администратора"><button class="btn" onclick="addAdmin()">Добавить администратора</button></div><div id="admins" class="admin-list"></div></section>
 </main>
 </div>
