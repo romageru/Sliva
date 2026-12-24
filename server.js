@@ -204,7 +204,7 @@ app.get("/api/admin/server/logs", requireLogin, requireAdmin, async (_req, res, 
 });
 app.post("/api/admin/server/commands", requireLogin, requireAdmin, async (req, res, next) => {
   try {
-    const command = String(req.body?.command || "").trim().replace(/^\\//, "");
+    const command = String(req.body?.command || "").trim().replace(/^\/+/, "");
     if (!command || command.length > 240 || /[\\r\\n\\0]/.test(command)) return res.status(400).json({ error: "Некорректная команда." });
     const result = await pool.query(
       "INSERT INTO bridge_tasks (task_type, payload, created_by) VALUES ('console_command',$1,$2) RETURNING id, created_at",
