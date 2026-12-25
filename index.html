@@ -280,23 +280,27 @@ header{background:rgba(18,11,7,.91);border-bottom:1px solid #ff8a2066}
 footer{background:linear-gradient(180deg,transparent,#120d08)}
 
 
-/* Death Sphere artwork: fill its entire image frame */
+/* Death Sphere uses the same artwork frame as every donation rank */
 .product:nth-child(8) .product-art{
-  aspect-ratio:1 / 1;
-  min-height:0;
-  background:#100d18;
+  aspect-ratio:1.62;
+  background:linear-gradient(145deg,#21172a 0%,#17131d 55%,#24170f 100%);
   overflow:hidden;
 }
 .product:nth-child(8) .product-art img{
   display:block;
   width:100%;
   height:100%;
-  min-height:100%;
   object-fit:cover;
   object-position:center;
 }
+@media(max-width:1100px){
+  .product:nth-child(8) .product-art{aspect-ratio:1.6;}
+}
 @media(max-width:760px){
-  .product:nth-child(8) .product-art{aspect-ratio:1 / 1;}
+  .product:nth-child(8) .product-art{aspect-ratio:1.45;}
+}
+@media(max-width:420px){
+  .product:nth-child(8) .product-art{aspect-ratio:2.05;}
 }
 
 </style>
