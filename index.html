@@ -283,29 +283,28 @@ footer{background:linear-gradient(180deg,transparent,#120d08)}
 .death-sphere-card .product-art{display:grid;place-items:center;background:linear-gradient(145deg,#24172d,#17131f 58%,#21150f)}
 .death-sphere-card .sphere-card-label{font:clamp(20px,2vw,28px) "Russo One",sans-serif;letter-spacing:2px;color:#fff;text-shadow:0 3px 14px #000}
 @media(max-width:760px){.death-sphere-card .sphere-card-label{font-size:27px}}
-/* Premium visual treatment for the Sphere card — no product artwork */
-.death-sphere-card{border-color:#7540a0;background:linear-gradient(155deg,#21182c 0%,#111019 78%);box-shadow:0 8px 24px #08050d99}
-.death-sphere-card:hover{border-color:#ff8a28;box-shadow:0 12px 32px #a34dff30,0 8px 25px #ff790d20}
+/* Alternate premium Sphere card design — typography and energy accents only */
+.death-sphere-card{border:1px solid #79502f;background:linear-gradient(155deg,#211a2b 0%,#15131d 62%,#21160f 100%);box-shadow:0 9px 24px #08050d99}
+.death-sphere-card:hover{border-color:#ff982e;box-shadow:0 12px 32px #ff8a2824,0 8px 25px #8e4bc52a}
 .death-sphere-card .sphere-art-panel{
  position:relative;isolation:isolate;display:grid;place-items:center;overflow:hidden;
- background:radial-gradient(ellipse at 50% 52%,#7b35a944 0%,#44205b33 35%,transparent 68%),linear-gradient(135deg,#21132f 0%,#171322 58%,#2b170f 100%);
+ background:radial-gradient(ellipse at 50% 52%,#9b552b2c 0%,#572d5124 36%,transparent 68%),linear-gradient(135deg,#21172b 0%,#171522 58%,#29190f 100%);
 }
 .death-sphere-card .sphere-art-panel:before{
- content:"";position:absolute;z-index:-1;width:72%;aspect-ratio:1;border-radius:50%;
- border:1px solid #b66cff44;box-shadow:0 0 0 14px #9b54d00d,0 0 0 30px #9b54d00a,0 0 45px #a64cff35;
+ content:"";position:absolute;z-index:-1;width:62%;height:62%;border:1px solid #ff9b4a66;
+ transform:rotate(45deg);border-radius:22px;
+ box-shadow:0 0 0 12px #a65c2512,0 0 38px #f28a3530;
 }
 .death-sphere-card .sphere-art-panel:after{
  content:"";position:absolute;z-index:-1;inset:0;
- background:linear-gradient(115deg,transparent 25%,#ff9a2520 50%,transparent 72%);
+ background:repeating-linear-gradient(135deg,transparent 0 34px,#ff9b4a0b 35px 36px,transparent 37px 68px);
 }
 .death-sphere-card .sphere-art-copy{text-align:center;padding:12px}
-.death-sphere-card .sphere-card-kicker{display:block;margin-bottom:8px;color:#d6a5ff;font-size:9px;font-weight:900;letter-spacing:3px}
-.death-sphere-card .sphere-card-label{font:clamp(23px,2.2vw,31px) "Russo One",sans-serif;letter-spacing:3px;color:#fff;text-shadow:0 0 18px #b45cff88,0 3px 12px #000}
-.death-sphere-card .sphere-card-subtitle{display:block;margin-top:7px;color:#ff9a43;font-size:9px;font-weight:900;letter-spacing:4px}
+.death-sphere-card .sphere-card-kicker{display:inline-block;margin-bottom:10px;padding:5px 10px;border:1px solid #ff9a4555;border-radius:20px;color:#ffbd83;background:#ff922012;font-size:9px;font-weight:900;letter-spacing:2.5px}
+.death-sphere-card .sphere-card-label{font:clamp(25px,2.4vw,34px) "Russo One",sans-serif;letter-spacing:4px;color:#fff;text-shadow:0 0 22px #ff8c4266,0 3px 12px #000}
 @media(max-width:760px){
  .death-sphere-card .sphere-card-kicker{font-size:10px}
- .death-sphere-card .sphere-card-label{font-size:29px}
- .death-sphere-card .sphere-card-subtitle{font-size:10px}
+ .death-sphere-card .sphere-card-label{font-size:30px}
 }
 </style>
 </head>
@@ -334,7 +333,7 @@ footer{background:linear-gradient(180deg,transparent,#120d08)}
 <article class="product"><div class="product-art"><img src="assets/legend.svg" alt="Legend"></div><div class="product-body"><div class="perk"><span class="check">✓</span>Цветной ник</div><div class="perk"><span class="check">✓</span>Доступ к /fly</div><div class="perk"><span class="check">✓</span>Особые возможности</div><div class="product-price">549 ₽</div><button class="buy" onclick="addItem('Legend',549)">Купить · 549 ₽</button></div></article>
 <article class="product"><div class="product-art"><img src="assets/imperator.svg" alt="Imperator"></div><div class="product-body"><div class="perk"><span class="check">✓</span>Цветной ник</div><div class="perk"><span class="check">✓</span>Доступ к /fly</div><div class="perk"><span class="check">✓</span>Божественные права</div><div class="product-price">999 ₽</div><button class="buy" onclick="addItem('Imperator',999)">Купить · 999 ₽</button></div></article>
 <article class="product"><div class="product-art"><img src="assets/crazy.svg" alt="Crazy"></div><div class="product-body"><div class="perk"><span class="check">✓</span>Цветной ник</div><div class="perk"><span class="check">✓</span>Доступ к /fly</div><div class="perk"><span class="check">✓</span>Максимум возможностей</div><div class="product-price">1299 ₽</div><button class="buy" onclick="addItem('Crazy',1299)">Купить · 1299 ₽</button></div></article>
-<article class="product death-sphere-card"><div class="product-art sphere-art-panel"><div class="sphere-art-copy"><span class="sphere-card-kicker">ДОНАТ-ПРЕДМЕТ</span><div class="sphere-card-label">СФЕРА</div><span class="sphere-card-subtitle">SLIVAWORLD</span></div></div><div class="product-body"><div class="perk"><span class="check">✓</span>Уникальный игровой предмет</div><div class="perk"><span class="check">✓</span>Сфера смерти</div><div class="perk"><span class="check">✓</span>Цена указана за 1 шт.</div><div class="product-price">150 ₽</div><button class="buy" onclick="addItem('Сфера смерти',150)">Купить · 150 ₽</button></div></article>
+<article class="product death-sphere-card"><div class="product-art sphere-art-panel"><div class="sphere-art-copy"><span class="sphere-card-kicker">ДОНАТ-ПРЕДМЕТ</span><div class="sphere-card-label">СФЕРА</div></div></div><div class="product-body"><div class="perk"><span class="check">✓</span>Уникальный игровой предмет</div><div class="perk"><span class="check">✓</span>Сфера смерти</div><div class="perk"><span class="check">✓</span>Цена указана за 1 шт.</div><div class="product-price">150 ₽</div><button class="buy" onclick="addItem('Сфера смерти',150)">Купить · 150 ₽</button></div></article>
 </div>
 </section>
 <section class="currency" aria-label="Донат валюта">
