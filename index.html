@@ -280,32 +280,9 @@ header{background:rgba(18,11,7,.91);border-bottom:1px solid #ff8a2066}
 footer{background:linear-gradient(180deg,transparent,#120d08)}
 
 
-/* Sphere card keeps the privilege-card layout, without a sphere image */
-.death-sphere-card .sphere-placeholder{
- display:grid;place-items:center;position:relative;
- aspect-ratio:1.49;
- background:radial-gradient(ellipse at 50% 45%,rgba(255,132,30,.2),transparent 58%),linear-gradient(145deg,#24172d,#17131f 58%,#21150f);
-}
-.death-sphere-card .sphere-art-title{
- position:static;color:#fff;font:clamp(20px,2vw,28px) "Russo One",sans-serif;
- letter-spacing:2px;text-shadow:0 3px 14px #000;
-}
-@media(max-width:760px){
- .products{grid-template-columns:1fr;gap:14px}
- .product-art{aspect-ratio:1.9}
- .product-body{padding:15px 16px 17px}
- .perk{font-size:13px;line-height:1.5;margin:8px 0;min-height:18px}
- .check{width:17px;height:17px;flex-basis:17px;font-size:11px}
- .product-price{font-size:23px;margin:14px 0 12px}
- .buy{font-size:13px;padding:13px 8px}
- .death-sphere-card .sphere-placeholder{aspect-ratio:1.9}
- .death-sphere-card .sphere-art-title{font-size:27px}
-}
-@media(max-width:420px){
- .product-art{aspect-ratio:1.9}
- .product-body{padding:15px}
- .perk{font-size:13px}
-}
+.death-sphere-card .product-art{display:grid;place-items:center;background:linear-gradient(145deg,#24172d,#17131f 58%,#21150f)}
+.death-sphere-card .sphere-card-label{font:clamp(20px,2vw,28px) "Russo One",sans-serif;letter-spacing:2px;color:#fff;text-shadow:0 3px 14px #000}
+@media(max-width:760px){.death-sphere-card .sphere-card-label{font-size:27px}}
 </style>
 </head>
 <body>
@@ -333,7 +310,7 @@ footer{background:linear-gradient(180deg,transparent,#120d08)}
 <article class="product"><div class="product-art"><img src="assets/legend.svg" alt="Legend"></div><div class="product-body"><div class="perk"><span class="check">✓</span>Цветной ник</div><div class="perk"><span class="check">✓</span>Доступ к /fly</div><div class="perk"><span class="check">✓</span>Особые возможности</div><div class="product-price">549 ₽</div><button class="buy" onclick="addItem('Legend',549)">Купить · 549 ₽</button></div></article>
 <article class="product"><div class="product-art"><img src="assets/imperator.svg" alt="Imperator"></div><div class="product-body"><div class="perk"><span class="check">✓</span>Цветной ник</div><div class="perk"><span class="check">✓</span>Доступ к /fly</div><div class="perk"><span class="check">✓</span>Божественные права</div><div class="product-price">999 ₽</div><button class="buy" onclick="addItem('Imperator',999)">Купить · 999 ₽</button></div></article>
 <article class="product"><div class="product-art"><img src="assets/crazy.svg" alt="Crazy"></div><div class="product-body"><div class="perk"><span class="check">✓</span>Цветной ник</div><div class="perk"><span class="check">✓</span>Доступ к /fly</div><div class="perk"><span class="check">✓</span>Максимум возможностей</div><div class="product-price">1299 ₽</div><button class="buy" onclick="addItem('Crazy',1299)">Купить · 1299 ₽</button></div></article>
-<article class="product death-sphere-card"><div class="product-art sphere-placeholder"><span class="sphere-art-title">СФЕРА</span></div><div class="product-body"><div class="perk"><span class="check">✓</span>Уникальный игровой предмет</div><div class="perk"><span class="check">✓</span>Сфера смерти</div><div class="perk"><span class="check">✓</span>Цена указана за 1 шт.</div><div class="product-price">150 ₽</div><button class="buy" onclick="addItem('Сфера смерти',150)">Купить · 150 ₽</button></div></article>
+<article class="product death-sphere-card"><div class="product-art"><div class="sphere-card-label">СФЕРА</div></div><div class="product-body"><div class="perk"><span class="check">✓</span>Уникальный игровой предмет</div><div class="perk"><span class="check">✓</span>Сфера смерти</div><div class="perk"><span class="check">✓</span>Цена указана за 1 шт.</div><div class="product-price">150 ₽</div><button class="buy" onclick="addItem('Сфера смерти',150)">Купить · 150 ₽</button></div></article>
 </div>
 </section>
 <section class="currency" aria-label="Донат валюта">
