@@ -303,6 +303,37 @@ footer{background:linear-gradient(180deg,transparent,#120d08)}
   .product:nth-child(8) .product-art{aspect-ratio:2.05;}
 }
 
+
+/* Death Sphere product card title and readable mobile product cards */
+.death-sphere-card .product-art{position:relative}
+.death-sphere-card .product-art:after{
+ content:"";position:absolute;inset:35% 0 0;
+ background:linear-gradient(180deg,transparent,rgba(8,8,10,.82));
+ pointer-events:none;
+}
+.sphere-art-title{
+ position:absolute;z-index:1;left:16px;bottom:13px;
+ color:#fff;font:clamp(22px,2.4vw,30px) "Russo One",sans-serif;
+ letter-spacing:1.5px;text-shadow:0 3px 12px #000;
+}
+.product-name{margin:0 0 9px;font:19px "Russo One",sans-serif;color:#fff}
+@media(max-width:760px){
+ .products{grid-template-columns:1fr;gap:14px}
+ .product-art{aspect-ratio:2.15}
+ .product-body{padding:15px 16px 17px}
+ .perk{font-size:13px;line-height:1.5;margin:8px 0;min-height:18px}
+ .check{width:17px;height:17px;flex-basis:17px;font-size:11px}
+ .product-price{font-size:23px;margin:14px 0 12px}
+ .buy{font-size:13px;padding:13px 8px}
+ .product-name{font-size:21px;margin-bottom:10px}
+ .sphere-art-title{left:17px;bottom:14px;font-size:27px}
+}
+@media(max-width:420px){
+ .product-art{aspect-ratio:2.05}
+ .product-body{padding:15px}
+ .perk{font-size:13px}
+}
+
 </style>
 </head>
 <body>
@@ -330,7 +361,7 @@ footer{background:linear-gradient(180deg,transparent,#120d08)}
 <article class="product"><div class="product-art"><img src="assets/legend.svg" alt="Legend"></div><div class="product-body"><div class="perk"><span class="check">✓</span>Цветной ник</div><div class="perk"><span class="check">✓</span>Доступ к /fly</div><div class="perk"><span class="check">✓</span>Особые возможности</div><div class="product-price">549 ₽</div><button class="buy" onclick="addItem('Legend',549)">Купить · 549 ₽</button></div></article>
 <article class="product"><div class="product-art"><img src="assets/imperator.svg" alt="Imperator"></div><div class="product-body"><div class="perk"><span class="check">✓</span>Цветной ник</div><div class="perk"><span class="check">✓</span>Доступ к /fly</div><div class="perk"><span class="check">✓</span>Божественные права</div><div class="product-price">999 ₽</div><button class="buy" onclick="addItem('Imperator',999)">Купить · 999 ₽</button></div></article>
 <article class="product"><div class="product-art"><img src="assets/crazy.svg" alt="Crazy"></div><div class="product-body"><div class="perk"><span class="check">✓</span>Цветной ник</div><div class="perk"><span class="check">✓</span>Доступ к /fly</div><div class="perk"><span class="check">✓</span>Максимум возможностей</div><div class="product-price">1299 ₽</div><button class="buy" onclick="addItem('Crazy',1299)">Купить · 1299 ₽</button></div></article>
-<article class="product"><div class="product-art"><img src="assets/death-sphere.webp" alt="Сфера смерти"></div><div class="product-body"><div class="perk"><span class="check">✓</span>Уникальный игровой предмет</div><div class="perk"><span class="check">✓</span>Сфера смерти</div><div class="perk"><span class="check">✓</span>Цена указана за 1 шт.</div><div class="product-price">150 ₽</div><button class="buy" onclick="addItem('Сфера смерти',150)">Купить · 150 ₽</button></div></article>
+<article class="product death-sphere-card"><div class="product-art"><img src="assets/death-sphere.webp" alt="Жёлтая Minecraft-сфера"><span class="sphere-art-title">СФЕРА</span></div><div class="product-body"><h3 class="product-name">Сфера</h3><div class="perk"><span class="check">✓</span>Уникальный игровой предмет</div><div class="perk"><span class="check">✓</span>Сфера смерти</div><div class="perk"><span class="check">✓</span>Цена указана за 1 шт.</div><div class="product-price">150 ₽</div><button class="buy" onclick="addItem('Сфера смерти',150)">Купить · 150 ₽</button></div></article>
 </div>
 </section>
 <section class="currency" aria-label="Донат валюта">
